@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Products • MarketPlace</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#faf8f3] text-gray-800">
+  <!-- header -->
+
+  <section class="border-b bg-white">
+    <div class="max-w-7xl mx-auto px-4 py-6 flex flex-wrap items-center gap-3">
+      <input type="search" placeholder="Search products…" class="rounded-md border px-4 py-2 focus:ring-2 focus:ring-[#f68003] flex-1 min-w-[220px]">
+      <select class="rounded-md border px-3 py-2 focus:ring-2 focus:ring-[#f68003]">
+        <option>Recommended</option><option>Price: Low → High</option><option>Price: High → Low</option><option>Newest</option>
+      </select>
+      <div class="ml-auto">
+        <button class="px-3 py-2 rounded-md border hover:bg-black/5">⚙️ Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- product cards, each linking to product.html -->
+      <a href="product.html" class="group rounded-lg border bg-white overflow-hidden hover:shadow-md transition">
+        <img src="https://picsum.photos/seed/l1/640/480" class="h-48 w-full object-cover group-hover:scale-[1.02] transition" alt="">
+        <div class="p-4">
+          <div class="font-medium line-clamp-2">Ergonomic Office Chair</div>
+          <div class="mt-2 flex items-center justify-between"><div class="font-semibold">$149</div><div class="text-yellow-500">★★★★★</div></div>
+        </div>
+      </a>
+      <!-- more cards... -->
+    </div>
+    <!-- pagination -->
+    <div class="mt-8 flex items-center justify-center gap-2">
+      <button class="px-3 py-2 rounded-md border hover:bg-black/5">Previous</button>
+      <button class="px-3 py-2 rounded-md bg-[#f68003] text-white hover:bg-[#f67800]">1</button>
+      <button class="px-3 py-2 rounded-md border hover:bg-black/5">2</button>
+      <button class="px-3 py-2 rounded-md border hover:bg-black/5">Next</button>
+    </div>
+  </main>
+
+  <!-- footer -->
+</body></html>

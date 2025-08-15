@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Cart • MarketPlace</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#faf8f3] text-gray-800">
+  <!-- header -->
+
+  <main class="max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
+    <section class="lg:col-span-2 space-y-4">
+      <!-- cart item -->
+      <div class="rounded-lg border bg-white p-4 flex gap-4">
+        <img src="https://picsum.photos/seed/cart1/160/120" class="w-28 h-20 object-cover rounded border" alt="">
+        <div class="flex-1">
+          <div class="font-medium">Wireless Headphones Pro X200</div>
+          <div class="text-sm text-gray-600">Ships in 2–3 days</div>
+          <div class="mt-2 flex items-center gap-2">
+            <input type="number" value="1" min="1" class="w-20 rounded-md border px-3 py-2 focus:ring-2 focus:ring-[#f68003]">
+            <button class="px-3 py-2 rounded-md border hover:bg-black/5">Remove</button>
+          </div>
+        </div>
+        <div class="font-semibold">$129</div>
+      </div>
+      <!-- more items... -->
+    </section>
+
+    <aside class="rounded-lg border bg-[#fffdd4] p-4 h-fit">
+      <h2 class="font-semibold mb-3">Order Summary</h2>
+      <div class="flex justify-between text-sm">
+        <span>Subtotal</span><span>$129.00</span>
+      </div>
+      <div class="flex justify-between text-sm">
+        <span>Shipping</span><span>$0.00</span>
+      </div>
+      <div class="border-t my-3"></div>
+      <div class="flex justify-between font-semibold">
+        <span>Total</span><span>$129.00</span>
+      </div>
+      <a href="checkout.html" class="mt-4 block text-center px-4 py-2 rounded-md bg-[#f68003] text-white hover:bg-[#f67800]">Checkout</a>
+    </aside>
+  </main>
+
+  <!-- footer -->
+</body></html>
