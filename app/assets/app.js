@@ -1,10 +1,13 @@
 // /assets/js/app.js
 const API_BASE = "https://bikeyourflight.onrender.com";
+console.log("Marketplace Home Loaded!");
 
 const $ = (sel) => document.querySelector(sel);
 const money = (n) => "$" + Number(n || 0).toFixed(2);
 const on = (el, ev, fn) => el && el.addEventListener(ev, fn);
 const fallbackImg = (e, w=640, h=480) => (e.target.src = `https://picsum.photos/seed/fallback/${w}/${h}`);
+
+
 
 // ------------ PRODUCTS (listing) ------------
 async function initListing() {
