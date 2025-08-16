@@ -1,15 +1,12 @@
-// /assets/js/app.js
+// app/assets/app.js
 const API_BASE = "https://bikeyourflight.onrender.com";
-console.log("Marketplace Home Loaded!");
 
+// tiny helpers
 const $ = (sel) => document.querySelector(sel);
 const money = (n) => "$" + Number(n || 0).toFixed(2);
-const on = (el, ev, fn) => el && el.addEventListener(ev, fn);
-const fallbackImg = (e, w=640, h=480) => (e.target.src = `https://picsum.photos/seed/fallback/${w}/${h}`);
+const fallbackImg = (e, w = 640, h = 480) => (e.target.src = `https://picsum.photos/seed/fallback/${w}/${h}`);
 
-
-
-// ------------ PRODUCTS (listing) ------------
+// ---------------- PRODUCTS (listing) ----------------
 async function initListing() {
   const grid = $("#products-grid");
   if (!grid) return; // not this page
@@ -20,8 +17,9 @@ async function initListing() {
 
   try {
     const res = await fetch(`${API_BASE}/api/products`);
-    const data = await res.json();
-    const items = Array.isArray(data) ? data : (data.data || []);
+    if (!res.ok) throw new Error(await res.text());
+    const payload = await res.json();
+    const items = Array.isArray(payload) ? payload : (payload.data || []);
 
     grid.innerHTML = items.map(p => `
       <a href="product.html?id=${encodeURIComponent(p._id)}"
@@ -40,20 +38,20 @@ async function initListing() {
         </div>
       </a>
     `).join("");
-  } catch (e) {
-    console.error(e);
+  } catch (err) {
+    console.error(err);
     grid.innerHTML = `<div class="text-red-600">Failed to load products.</div>`;
   }
 }
 
-// ------------ PRODUCT (details) ------------
+// ---------------- PRODUCT (details) ----------------
 async function initProduct() {
-  const title = $("#title");
-  if (!title) return; // not this page
+  const titleEl = $("#title");
+  if (!titleEl) return; // not this page
 
   const q = new URLSearchParams(location.search);
   const id = q.get("id");
-  if (!id) { title.textContent = "Product not found"; return; }
+  if (!id) { titleEl.textContent = "Product not found"; return; }
 
   const mainImg   = $("#mainImg");
   const thumbs    = $("#thumbs");
@@ -66,14 +64,15 @@ async function initProduct() {
 
   try {
     const res = await fetch(`${API_BASE}/api/products/${encodeURIComponent(id)}`);
+    if (!res.ok) throw new Error(await res.text());
     const payload = await res.json();
     const p = payload.data || payload;
 
-    title.textContent     = p.title || "Untitled";
-    rating.innerHTML      = "★★★★★";
-    price.textContent     = money(p.price);
-    shortDesc.textContent = p.shortDesc || "";
-    longDesc.innerHTML    = (p.longDesc || "").replace(/\n/g, "<br>");
+    titleEl.textContent     = p.title || "Untitled";
+    rating.innerHTML        = "★★★★★";
+    price.textContent       = money(p.price);
+    shortDesc.textContent   = p.shortDesc || "";
+    longDesc.innerHTML      = (p.longDesc || "").replace(/\n/g, "<br>");
 
     mainImg.src = p.imageUrl || "https://picsum.photos/seed/noimg/960/720";
     mainImg.alt = p.title || "";
@@ -86,21 +85,22 @@ async function initProduct() {
            onerror="(${fallbackImg})(event,160,120)" alt="">
     `).join("");
 
-    on(btnCart, "click", () => {
-      const qv = Math.max(1, parseInt(qty.value || "1", 10));
+    btnCart?.addEventListener("click", () => {
+      const qtyVal = Math.max(1, parseInt(qty.value || "1", 10));
       const cart = JSON.parse(localStorage.getItem("cart") || "[]");
-      const i = cart.find(x => x._id === p._id);
-      if (i) i.qty += qv; else cart.push({_id:p._id, title:p.title, price:p.price, imageUrl:p.imageUrl, qty:qv});
+      const existing = cart.find(i => i._id === p._id);
+      if (existing) existing.qty += qtyVal;
+      else cart.push({_id:p._id, title:p.title, price:p.price, imageUrl:p.imageUrl, qty:qtyVal});
       localStorage.setItem("cart", JSON.stringify(cart));
       alert("Added to cart");
     });
-  } catch (e) {
-    console.error(e);
-    title.textContent = "Product not found";
+  } catch (err) {
+    console.error(err);
+    titleEl.textContent = "Product not found";
   }
 }
 
-// ------------ CART ------------
+// ---------------- CART ----------------
 function initCart() {
   const list = document.querySelector("section.lg\\:col-span-2");
   const totalEl = document.querySelector("aside .font-semibold:last-child span");
@@ -108,11 +108,13 @@ function initCart() {
 
   const render = () => {
     const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
     if (!cart.length) {
       list.innerHTML = `<div class="text-gray-600">Your cart is empty.</div>`;
       totalEl.textContent = money(0);
       return;
     }
+
     list.innerHTML = cart.map(item => `
       <div class="rounded-lg border bg-white p-4 flex gap-4">
         <img src="${item.imageUrl || 'https://picsum.photos/seed/noimg/160/120'}"
@@ -154,7 +156,7 @@ function initCart() {
   render();
 }
 
-// ------------ INIT ------------
+// ---------------- BOOT ----------------
 document.addEventListener("DOMContentLoaded", () => {
   initListing();
   initProduct();
