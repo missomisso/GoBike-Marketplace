@@ -1,89 +1,37 @@
 import { Link } from "wouter";
-import { Bike, Facebook, Twitter, Instagram } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { Facebook, Twitter, Instagram } from "lucide-react";
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-
-  const handleSubscribe = () => {
-    console.log("Newsletter subscription:", email);
-    setEmail("");
-  };
-
   return (
-    <footer className="border-t bg-card mt-auto">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Bike className="h-6 w-6 text-primary" />
-              <span className="text-xl font-semibold">BikeSwap</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Your trusted marketplace for buying and selling bicycles locally. Connect with cyclists in your community.
-            </p>
-            <div className="flex gap-3">
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-                data-testid="button-facebook"
-                onClick={() => console.log("Facebook clicked")}
-              >
-                <Facebook className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-                data-testid="button-twitter"
-                onClick={() => console.log("Twitter clicked")}
-              >
-                <Twitter className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8"
-                data-testid="button-instagram"
-                onClick={() => console.log("Instagram clicked")}
-              >
-                <Instagram className="h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-
+    <footer className="border-t bg-background">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
           <div>
             <h3 className="font-semibold mb-4">Categories</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/category/mountain">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-mountain">
-                    Mountain Bikes
-                  </a>
+                <Link href="/category/mtb" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-mtb">
+                  MTB
                 </Link>
               </li>
               <li>
-                <Link href="/category/road">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-road">
-                    Road Bikes
-                  </a>
+                <Link href="/category/road" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-road">
+                  Road
                 </Link>
               </li>
               <li>
-                <Link href="/category/electric">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-electric">
-                    Electric Bikes
-                  </a>
+                <Link href="/category/ebike" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-ebike">
+                  eBike
                 </Link>
               </li>
               <li>
-                <Link href="/category/kids">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-kids">
-                    Kids Bikes
-                  </a>
+                <Link href="/category/city" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-city">
+                  City
+                </Link>
+              </li>
+              <li>
+                <Link href="/category/kids" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-kids">
+                  Kids
                 </Link>
               </li>
             </ul>
@@ -93,72 +41,109 @@ export default function Footer() {
             <h3 className="font-semibold mb-4">Help & Safety</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/how-it-works">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-how-it-works">
-                    How It Works
-                  </a>
+                <Link href="/how-it-works" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-how-it-works">
+                  How It Works
                 </Link>
               </li>
               <li>
-                <Link href="/safety-tips">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-safety">
-                    Safety Tips
-                  </a>
+                <Link href="/buyer-protection" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-buyer-protection">
+                  Buyer Protection
                 </Link>
               </li>
               <li>
-                <Link href="/faq">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-faq">
-                    FAQ
-                  </a>
+                <Link href="/faq" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-faq">
+                  FAQ
                 </Link>
               </li>
               <li>
-                <Link href="/contact">
-                  <a className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-contact">
-                    Contact Us
-                  </a>
+                <Link href="/contact" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-contact">
+                  Contact
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h3 className="font-semibold mb-4">Newsletter</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Get the latest listings and cycling tips delivered to your inbox.
-            </p>
-            <div className="flex gap-2">
-              <Input
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                data-testid="input-newsletter"
-              />
-              <Button
-                onClick={handleSubscribe}
-                data-testid="button-subscribe"
-              >
-                Subscribe
-              </Button>
-            </div>
+            <h3 className="font-semibold mb-4">About</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/our-story" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-our-story">
+                  Our Story
+                </Link>
+              </li>
+              <li>
+                <Link href="/blog" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-blog">
+                  Blog
+                </Link>
+              </li>
+              <li>
+                <Link href="/careers" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-careers">
+                  Careers
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="font-semibold mb-4">Legal</h3>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/privacy" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-privacy">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-terms">
+                  Terms of Service
+                </Link>
+              </li>
+              <li>
+                <Link href="/imprint" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-imprint">
+                  Imprint
+                </Link>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="border-t pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
-          <p>&copy; 2024 BikeSwap. All rights reserved.</p>
-          <div className="flex gap-6">
-            <Link href="/privacy">
-              <a className="hover:text-foreground transition-colors" data-testid="link-privacy">
-                Privacy Policy
-              </a>
-            </Link>
-            <Link href="/terms">
-              <a className="hover:text-foreground transition-colors" data-testid="link-terms">
-                Terms of Service
-              </a>
-            </Link>
+        <div className="border-t pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground">
+            &copy; 2024 Bikeflip. All rights reserved.
+          </p>
+          <div className="flex gap-4">
+            <a
+              href="#"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              onClick={(e) => {
+                e.preventDefault();
+                console.log("Facebook clicked");
+              }}
+              data-testid="link-facebook"
+            >
+              <Facebook className="h-5 w-5" />
+            </a>
+            <a
+              href="#"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              onClick={(e) => {
+                e.preventDefault();
+                console.log("Twitter clicked");
+              }}
+              data-testid="link-twitter"
+            >
+              <Twitter className="h-5 w-5" />
+            </a>
+            <a
+              href="#"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              onClick={(e) => {
+                e.preventDefault();
+                console.log("Instagram clicked");
+              }}
+              data-testid="link-instagram"
+            >
+              <Instagram className="h-5 w-5" />
+            </a>
           </div>
         </div>
       </div>

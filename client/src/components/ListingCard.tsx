@@ -1,19 +1,15 @@
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { MapPin, Calendar } from "lucide-react";
-import { formatDistanceToNow } from "date-fns";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 interface ListingCardProps {
   id: string;
   title: string;
   price: number;
   condition: string;
-  location: string;
-  image: string;
-  year?: number;
   size?: string;
-  category: string;
-  createdAt: Date;
+  image: string;
+  sellerName: string;
+  sellerAvatar?: string;
 }
 
 export default function ListingCard({
@@ -21,29 +17,21 @@ export default function ListingCard({
   title,
   price,
   condition,
-  location,
-  image,
-  year,
   size,
-  category,
-  createdAt,
+  image,
+  sellerName,
+  sellerAvatar,
 }: ListingCardProps) {
-  const getConditionColor = (condition: string) => {
-    switch (condition.toLowerCase()) {
-      case "excellent":
-        return "bg-primary/10 text-primary border-primary/20";
-      case "good":
-        return "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20";
-      case "fair":
-        return "bg-yellow-500/10 text-yellow-600 dark:text-yellow-400 border-yellow-500/20";
-      default:
-        return "bg-muted text-muted-foreground";
-    }
-  };
+  const sellerInitials = (sellerName || "")
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2) || "?";
 
   return (
     <Card
-      className="overflow-hidden hover-elevate active-elevate-2 cursor-pointer transition-all"
+      className="overflow-hidden hover-elevate active-elevate-2 cursor-pointer transition-all border-0 shadow-sm"
       onClick={() => console.log("Listing clicked:", id)}
       data-testid={`card-listing-${id}`}
     >
@@ -54,40 +42,31 @@ export default function ListingCard({
           className="w-full h-full object-cover"
           data-testid={`img-listing-${id}`}
         />
-        <div className="absolute top-3 right-3">
-          <Badge className={`${getConditionColor(condition)} border`} data-testid={`badge-condition-${id}`}>
-            {condition}
-          </Badge>
-        </div>
       </div>
 
-      <div className="p-4 space-y-3">
-        <div>
-          <h3 className="font-semibold text-lg line-clamp-2" data-testid={`text-title-${id}`}>
-            {title}
-          </h3>
-          <p className="text-2xl font-bold text-primary mt-1" data-testid={`text-price-${id}`}>
-            ${price.toLocaleString()}
-          </p>
+      <div className="p-4 space-y-2">
+        <div className="text-xs text-muted-foreground" data-testid={`text-meta-${id}`}>
+          {size && <span>Size {size}</span>}
+          {size && condition && <span> | </span>}
+          {condition && <span>{condition}</span>}
         </div>
 
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          {year && <span>{year}</span>}
-          {year && size && <span>•</span>}
-          {size && <span>{size}</span>}
-          {(year || size) && <span>•</span>}
-          <span>{category}</span>
-        </div>
+        <h3 className="font-medium text-base line-clamp-2" data-testid={`text-title-${id}`}>
+          {title}
+        </h3>
 
-        <div className="flex items-center justify-between text-sm">
-          <div className="flex items-center gap-1 text-muted-foreground">
-            <MapPin className="h-4 w-4" />
-            <span className="truncate" data-testid={`text-location-${id}`}>{location}</span>
-          </div>
-          <div className="flex items-center gap-1 text-muted-foreground shrink-0">
-            <Calendar className="h-4 w-4" />
-            <span data-testid={`text-date-${id}`}>{formatDistanceToNow(createdAt, { addSuffix: true })}</span>
-          </div>
+        <p className="text-xl font-bold" data-testid={`text-price-${id}`}>
+          {price.toLocaleString()} €
+        </p>
+
+        <div className="flex items-center gap-2 pt-2">
+          <Avatar className="h-6 w-6" data-testid={`avatar-seller-${id}`}>
+            <AvatarImage src={sellerAvatar} alt={sellerName} />
+            <AvatarFallback className="text-xs">{sellerInitials}</AvatarFallback>
+          </Avatar>
+          <span className="text-sm text-muted-foreground truncate" data-testid={`text-seller-${id}`}>
+            {sellerName}
+          </span>
         </div>
       </div>
     </Card>

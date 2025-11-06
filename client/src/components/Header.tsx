@@ -1,57 +1,47 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Search, PlusCircle, MessageSquare, Heart, User, Menu, Bike } from "lucide-react";
-import { useState } from "react";
+import { Search, Bell, MessageSquare, User, Menu } from "lucide-react";
 
 export default function Header() {
-  const [searchQuery, setSearchQuery] = useState("");
-
   return (
-    <header className="sticky top-0 z-50 border-b bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4 h-16">
-          <Link href="/">
-            <a className="flex items-center gap-2 hover-elevate active-elevate-2 rounded-md px-2 py-1" data-testid="link-home">
-              <Bike className="h-6 w-6 text-primary" />
-              <span className="text-xl font-semibold hidden sm:inline">BikeSwap</span>
-            </a>
-          </Link>
-
-          <div className="hidden md:flex flex-1 max-w-xl mx-4">
-            <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search bicycles..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10"
-                data-testid="input-search"
-              />
-            </div>
+    <header className="border-b bg-background sticky top-0 z-50">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="text-2xl font-bold text-foreground hover-elevate active-elevate-2 rounded-md px-2 py-1" data-testid="link-home">
+              Bikeflip
+            </Link>
+            
+            <nav className="hidden md:flex items-center gap-6">
+              <Link href="/search" className="text-sm font-medium text-foreground hover:text-primary transition-colors" data-testid="link-search">
+                Search
+              </Link>
+              <Link href="/create" className="text-sm font-medium text-foreground hover:text-primary transition-colors" data-testid="link-sell">
+                Sell
+              </Link>
+              <Link href="/about" className="text-sm font-medium text-foreground hover:text-primary transition-colors" data-testid="link-about">
+                About
+              </Link>
+            </nav>
           </div>
 
-          <nav className="flex items-center gap-2">
-            <Button
-              variant="default"
-              size="default"
-              className="hidden sm:flex"
-              data-testid="button-post-listing"
-              onClick={() => console.log("Post listing clicked")}
-            >
-              <PlusCircle className="h-4 w-4 mr-2" />
-              Post Listing
-            </Button>
-            
+          <div className="flex items-center gap-2">
             <Button
               variant="ghost"
               size="icon"
-              className="sm:hidden"
-              data-testid="button-post-listing-mobile"
-              onClick={() => console.log("Post listing clicked")}
+              data-testid="button-search"
+              onClick={() => console.log("Search clicked")}
             >
-              <PlusCircle className="h-5 w-5" />
+              <Search className="h-5 w-5" />
+            </Button>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              data-testid="button-notifications"
+              onClick={() => console.log("Notifications clicked")}
+            >
+              <Bell className="h-5 w-5" />
             </Button>
 
             <Button
@@ -61,15 +51,6 @@ export default function Header() {
               onClick={() => console.log("Messages clicked")}
             >
               <MessageSquare className="h-5 w-5" />
-            </Button>
-
-            <Button
-              variant="ghost"
-              size="icon"
-              data-testid="button-saved"
-              onClick={() => console.log("Saved clicked")}
-            >
-              <Heart className="h-5 w-5" />
             </Button>
 
             <Button
@@ -90,20 +71,6 @@ export default function Header() {
             >
               <Menu className="h-5 w-5" />
             </Button>
-          </nav>
-        </div>
-
-        <div className="md:hidden pb-3">
-          <div className="relative w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search bicycles..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10"
-              data-testid="input-search-mobile"
-            />
           </div>
         </div>
       </div>

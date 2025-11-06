@@ -7,13 +7,10 @@ export default function ListingCardExample() {
         id="1"
         title="Trek Mountain Bike - Excellent Condition"
         price={850}
-        condition="Excellent"
-        location="San Francisco, CA"
-        image="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?w=800&h=600&fit=crop"
-        year={2022}
+        condition="Almost new"
         size="Large"
-        category="Mountain"
-        createdAt={new Date(Date.now() - 2 * 24 * 60 * 60 * 1000)}
+        image="https://images.unsplash.com/photo-1576435728678-68d0fbf94e91?w=800&h=600&fit=crop"
+        sellerName="Sarah Johnson"
       />
     </div>
   )
