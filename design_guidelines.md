@@ -1,185 +1,210 @@
-# Bicycle Marketplace Design Guidelines
+# Bikeflip-Style Bicycle Marketplace Design Guidelines
 
 ## Design Approach
-**Reference-Based Strategy**: Drawing primary inspiration from Airbnb's marketplace trust elements, eBay's listing density, and Facebook Marketplace's approachable simplicity. This marketplace requires visual appeal to showcase bicycles while maintaining credibility and ease of use.
+**Reference**: Bikeflip.com - Europe's leading bicycle marketplace with a clean, minimal, community-focused design aesthetic.
 
 ## Core Design Principles
-1. **Visual Trust**: Professional product imagery with clean presentation builds buyer confidence
-2. **Information Density**: Balance detailed specifications with scannable layouts
-3. **Marketplace Clarity**: Clear distinction between buyer and seller experiences
+1. **Minimal & Clean**: Generous white space, simple layouts, no visual clutter
+2. **Transaction Safety Focus**: Prominent Buyer Protection messaging and trust indicators
+3. **Community-Centered**: Seller profiles, stories, and social proof integrated throughout
+4. **European Aesthetic**: Refined, understated, professional marketplace feel
 
 ---
 
 ## Typography System
-**Primary Font**: Inter or Manrope (Google Fonts) - clean, modern sans-serif
-**Secondary Font**: System font stack for performance
+**Primary Font**: Inter (clean, modern sans-serif)
 
 **Hierarchy**:
-- Page Titles: 3xl to 5xl, font-semibold
-- Section Headers: 2xl to 3xl, font-semibold
-- Card Titles/Bike Names: lg to xl, font-medium
-- Body Text: base, font-normal
-- Metadata (price, location): sm to base, font-medium
-- Labels/Captions: xs to sm, font-normal
+- Page Title/Hero: 2xl to 4xl, font-bold
+- Section Headers: xl to 2xl, font-semibold
+- Card Titles/Bike Names: base to lg, font-medium
+- Body Text: sm to base, font-normal
+- Price: lg to xl, font-bold
+- Meta Info: xs to sm, font-normal text-muted-foreground
+
+---
+
+## Color Palette
+**Neutral-First Approach**: Bikeflip uses a very neutral, clean palette
+
+- **Primary Action**: Bright green/teal (#10B981 or similar) for CTAs
+- **Background**: Clean white (#FFFFFF)
+- **Text**: Dark gray for readability
+- **Borders**: Very light gray, minimal contrast
+- **Cards**: White with subtle shadows, no heavy borders
+- **Accent**: Minimal use of brand color, mostly neutral grays
 
 ---
 
 ## Layout System
-**Spacing Units**: Tailwind 3, 4, 6, 8, 12, 16, 20, 24 for consistent rhythm
+**Spacing**: Generous padding and margins, breathing room
 
 **Container Strategy**:
-- Full-width hero: w-full
-- Main content: max-w-7xl mx-auto px-4 sm:px-6 lg:px-8
-- Listing grids: max-w-7xl
-- Detail pages: max-w-6xl
+- Max width: 1280px-1400px for main content
+- Full-width sections with inner containers
+- Horizontal scrolling for carousels (not grids)
 
 ---
 
-## Page Structures
+## Page Structure (Homepage)
 
-### Homepage/Browse Listings
-**Hero Section** (h-[500px] lg:h-[600px]):
-- Full-width background image of cyclists/scenic bike ride
-- Centered search bar (max-w-4xl) with location + category filters
-- Overlaid heading: "Buy & Sell Bicycles in Your Community"
-- Backdrop-blur-lg buttons for primary CTAs
+### 1. Header (Minimal)
+- Logo left
+- Simple navigation (Search, Sell, etc.)
+- Icons for user actions (notifications, messages, profile)
+- No prominent search bar in header
+- Clean, flat design
 
-**Featured Listings** (py-12 lg:py-20):
-- 3-column grid on desktop (grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6)
-- Listing cards with image, title, price, location, condition badge
+### 2. Hero Carousel
+- Full-width rotating banners
+- Promotional content: Buyer Protection, Campaigns, Featured sellers
+- Large imagery with text overlays
+- Navigation dots and arrows
+- Auto-rotate functionality
 
-**Category Browse** (py-16):
-- 4-6 category cards in grid (Mountain, Road, Electric, Kids, etc.)
-- Icon or image + category name + listing count
+### 3. Main Heading & Subheading
+- Centered or left-aligned
+- "The marketplace to buy & sell used bicycles"
+- Simple supporting text
 
-**Trust Indicators** (py-12):
-- 3-column grid: Verified sellers, Secure messaging, Local meetups
-- Icons with supporting text
+### 4. Category Cards (Horizontal Layout)
+- 5 categories: MTB, Road, eBike, City, Kids
+- Image backgrounds with hover effects
+- Category name overlaid on image
+- Clean, minimal styling
+- Side-by-side horizontal layout
 
-**How It Works** (py-16):
-- 3-step process with numbered badges
-- "List Your Bike" → "Connect with Buyers" → "Complete Sale"
+### 5. Bike Listings Carousel
+- "Your next Bike" heading
+- Horizontal scrolling carousel (NOT grid)
+- Show 4-5 bikes at a time on desktop
+- Arrow navigation
+- Listing cards with:
+  - Bike image
+  - Size | Condition
+  - Bike name/model
+  - Price (large, bold)
+  - Seller name with small avatar
 
-**Recent Listings Feed** (py-12):
-- Infinite scroll grid of recent additions
-- Filters sidebar (sticky on desktop): Price range, bike type, condition, location radius
+### 6. Sell Your Bike CTA
+- Full-width banner or section
+- Image + text
+- "Don't you know where to sell your bike? Easy, on Bikeflip."
+- CTA button
 
-### Individual Listing Page
-**Two-Column Layout** (lg:grid-cols-3):
-- Left 2/3: Image gallery with main image + thumbnail strip
-- Right 1/3 (sticky): Price (text-4xl), seller info card, contact CTA, save/share buttons
+### 7. App Download Section
+- "Get the Bikeflip app" heading
+- App store badges
+- Mobile app screenshots or device mockups
+- Prominent placement (top third of page)
 
-**Below Gallery** (max-w-4xl):
-- Bike specifications grid (2-3 columns): Brand, Model, Year, Size, Condition
-- Detailed description
-- Location map embed
-- Safety tips card
-- Seller's other listings
+### 8. What is Bikeflip Section
+- Grid layout with numbered steps
+- 4 key points:
+  1. Buy your next Bike
+  2. Sell Bikes & Components
+  3. Community centered
+  4. Buyer Protection
+- Video or image on one side
+- Text descriptions
 
-### Create/Post Listing Page
-**Progressive Form Layout**:
-- Step indicator at top
-- Single-column form (max-w-2xl mx-auto)
-- Image upload zone (drag-drop, multiple images)
-- Grouped fields: Basic Info, Specifications, Pricing, Location
-- Preview card showing live listing appearance
-- SEO fields section: Title optimization tips, description guidelines
+### 9. Founder Story Section
+- Image of founders
+- Personal message/quote
+- "Read our story" link
+- Builds trust and community feel
 
-### Search Results
-**Filter Sidebar + Grid**:
-- Left sidebar (w-64, hidden on mobile): Collapsible filter groups
-- Right content area: Grid/list view toggle
-- Listing cards identical to homepage
-- Pagination or infinite scroll
-- Sort dropdown: Newest, Price (low-high), Distance
+### 10. Stories/Blog Carousel
+- Recent blog posts
+- Horizontal scrolling
+- Post image, date, category, title
+- Arrow navigation
+
+### 11. Footer (Simple)
+- Clean, organized columns
+- Links to categories, help, legal
+- Social media icons
+- Minimal branding
 
 ---
 
-## Component Library
+## Component Styles
 
 ### Listing Card
-- 4:3 aspect ratio image with overflow-hidden rounded-lg
-- Condition badge (absolute top-right): "Excellent", "Good", "Fair"
-- Title truncate at 2 lines
-- Price (text-xl font-bold)
-- Location + posted time (text-sm)
-- Quick stats row: Year • Size • Type
-- Hover: subtle shadow elevation
+- White background
+- Subtle shadow (minimal)
+- No heavy borders
+- Image: 3:4 or similar ratio
+- Size & Condition: small text above title
+- Title: Medium weight, 1-2 lines
+- Price: Large, bold, prominent
+- Seller: Small text with tiny avatar, bottom of card
+- Hover: Subtle lift/shadow increase
 
-### Search Bar
-- Large input with rounded-full or rounded-xl
-- Integrated location autocomplete
-- Category dropdown
-- Search button with Heroicons magnifying glass
+### Category Card
+- Image background
+- Text overlay (white text on dark gradient overlay)
+- Hover effect: Image swap or overlay change
+- Clean, minimal borders or none
+- Category name centered or bottom-left
 
-### Seller Card
-- Avatar (circular, w-16 h-16)
-- Name + verification badge
-- Member since date
-- Active listings count
-- "Contact Seller" primary button
-- "View Profile" secondary link
+### Carousel
+- Horizontal scroll with overflow hidden
+- Arrow buttons: Simple, minimal
+- Dots or no pagination indicators
+- Smooth scrolling animation
+- Gap between items
 
-### Filter Panels
-- Collapsible accordion sections
-- Checkbox groups for multi-select
-- Range sliders for price/distance
-- "Apply Filters" sticky button (mobile)
-
-### Trust Badges
-- Verified seller checkmark
-- Response time indicator
-- Meeting preference icons (public place, can deliver, etc.)
+### CTA Buttons
+- Primary: Green/teal background, white text
+- Secondary: White background, green border
+- Minimal rounding
+- Good padding
+- Clear hover states
 
 ---
 
-## Navigation
+## Key Features to Emphasize
 
-**Header**:
-- Logo left
-- Search bar center (collapsed on mobile)
-- "Post Listing" button (prominent)
-- User menu right: Messages, Saved, Profile
-
-**Mobile Navigation**:
-- Bottom tab bar: Browse, Search, Post (+), Messages, Account
-- Hamburger menu for filters/advanced options
-
-**Footer**:
-- 4-column layout: About, Categories, Help & Safety, Legal
-- Newsletter signup (email input + button)
-- Social links
-- Trust indicators: Secure transactions, Community guidelines
+1. **Buyer Protection**: Dedicated banners and sections
+2. **Seller Visibility**: Names and avatars on listings
+3. **Community**: Stories, founder message, user testimonials
+4. **Trust**: Trustpilot ratings, verified sellers
+5. **Mobile Apps**: Prominent app download section
 
 ---
 
-## SEO Integration Elements
-- Breadcrumb navigation on all pages
-- Structured heading hierarchy (H1 → H2 → H3)
-- Meta description previews in listing creation
-- Alt text fields for uploaded images
-- Schema.org Product markup indicators
-- Canonical URL display for sellers
-- Social sharing preview cards
+## Trust & Safety Indicators
+- Trustpilot widget/badge
+- "Buyer Protection" badges
+- "Shipping Insurance" messaging
+- Verified seller badges
+- Transaction count displays
 
 ---
 
 ## Images
-**Hero Image**: Wide landscape shot of diverse cyclists or scenic bike path, professional photography, optimistic morning light. Should convey community and outdoor activity.
+**Style**: Professional product photography, lifestyle images of cycling
 
-**Category Images**: Clean product shots or lifestyle images for each bike category (mountain biking action, road cyclist, etc.)
-
-**Listing Images**: User-uploaded bicycle photos - accommodate 1-8 images per listing with primary + gallery thumbnails
-
-**Trust Section**: Icon-based illustrations or simple photographs of people meeting, smartphones with messages, handshake imagery
+**Hero Carousel**: Campaign images, promotional graphics, feature highlights
+**Categories**: Clean bike photos with consistent backgrounds
+**Listings**: User-uploaded bike photos (professional looking)
+**About Section**: Founder photos, team shots, community images
 
 ---
 
 ## Interaction Patterns
-- Filter changes update URL for shareable searches
-- Image galleries: Click to expand lightbox with arrows
-- Save/favorite: Heart icon toggle with animation
-- Contact forms: Slide-in panel (not new page)
-- Success states: Toast notifications top-right
+- Carousel auto-rotation with pause on hover
+- Smooth horizontal scrolling
+- Subtle hover effects (slight scale, shadow change)
+- Minimal animations - keep it professional
+- Fast, responsive feel
 
-**Animation Budget**: Minimal - subtle card hover lifts, smooth filter panel slides, gentle skeleton loaders for images
+---
+
+## Mobile Considerations
+- Carousels become swipeable
+- Simplified navigation (hamburger menu)
+- Stacked layouts
+- Maintained generous spacing
+- Touch-friendly button sizes
