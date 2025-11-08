@@ -147,7 +147,7 @@ export default function CreateListing() {
                       name="price"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>Price ($)</FormLabel>
+                          <FormLabel>Price (SGD)</FormLabel>
                           <FormControl>
                             <Input type="number" placeholder="1500" {...field} data-testid="input-price" />
                           </FormControl>

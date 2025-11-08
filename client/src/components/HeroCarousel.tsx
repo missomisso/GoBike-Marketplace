@@ -59,7 +59,7 @@ export default function HeroCarousel() {
 
   return (
     <div 
-      className="relative w-full h-[400px] sm:h-[500px] lg:h-[600px] overflow-hidden bg-muted"
+      className="relative w-full h-[200px] sm:h-[250px] lg:h-[300px] overflow-hidden bg-muted"
       onMouseEnter={() => setIsAutoPlaying(false)}
       onMouseLeave={() => setIsAutoPlaying(true)}
       data-testid="carousel-hero"

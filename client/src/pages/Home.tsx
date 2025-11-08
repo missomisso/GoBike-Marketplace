@@ -134,9 +134,9 @@ export default function Home() {
           </div>
         </section>
 
-        <BikeCarousel title="Your next Bike" bikes={featuredBikes} />
+        <BikeCarousel title="Selected Bicycles" bikes={featuredBikes} />
 
-        <section className="py-16 bg-muted/30">
+        <section className="py-16" style={{ backgroundColor: '#f7db01' }}>
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row items-center gap-8 bg-background rounded-lg overflow-hidden shadow-sm">
               <div className="flex-1 aspect-video bg-muted flex items-center justify-center">

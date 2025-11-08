@@ -7,7 +7,7 @@ export default function Header() {
   const [, setLocation] = useLocation();
 
   return (
-    <header className="border-b bg-background sticky top-0 z-50">
+    <header className="border-b sticky top-0 z-50" style={{ backgroundColor: '#f67f00' }}>
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           <div className="flex items-center flex-shrink-0">
@@ -29,6 +29,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
+              className="text-foreground hover:text-foreground"
               data-testid="button-sell"
               onClick={() => setLocation("/create")}
             >
@@ -38,6 +39,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
+              className="text-foreground hover:text-foreground"
               data-testid="button-search"
               onClick={() => console.log("Search clicked")}
             >
@@ -47,6 +49,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
+              className="text-foreground hover:text-foreground"
               data-testid="button-notifications"
               onClick={() => console.log("Notifications clicked")}
             >
@@ -56,6 +59,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
+              className="text-foreground hover:text-foreground"
               data-testid="button-messages"
               onClick={() => console.log("Messages clicked")}
             >
@@ -65,6 +69,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
+              className="text-foreground hover:text-foreground"
               data-testid="button-account"
               onClick={() => console.log("Account clicked")}
             >
@@ -74,7 +79,7 @@ export default function Header() {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden text-foreground hover:text-foreground"
               data-testid="button-menu"
               onClick={() => console.log("Menu clicked")}
             >

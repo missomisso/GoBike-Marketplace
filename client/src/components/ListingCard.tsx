@@ -56,7 +56,7 @@ export default function ListingCard({
         </h3>
 
         <p className="text-xl font-bold" data-testid={`text-price-${id}`}>
-          {price.toLocaleString()} €
+          S${price.toLocaleString()}
         </p>
 
         <div className="flex items-center gap-2 pt-2">
