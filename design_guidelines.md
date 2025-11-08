@@ -1,13 +1,14 @@
-# Bikeflip-Style Bicycle Marketplace Design Guidelines
+# BikeSwap - Bicycle Marketplace Design Guidelines
 
 ## Design Approach
-**Reference**: Bikeflip.com - Europe's leading bicycle marketplace with a clean, minimal, community-focused design aesthetic.
+**Primary Inspiration**: GoBike Singapore (gobike.sg) - Vibrant, energetic color palette with warm oranges and yellows
+**Secondary Inspiration**: Bikeflip.com - Clean, minimal layout and community-focused features
 
 ## Core Design Principles
-1. **Minimal & Clean**: Generous white space, simple layouts, no visual clutter
+1. **Warm & Energetic**: Vibrant orange and yellow palette creates an adventurous, outdoor-focused feel
 2. **Transaction Safety Focus**: Prominent Buyer Protection messaging and trust indicators
 3. **Community-Centered**: Seller profiles, stories, and social proof integrated throughout
-4. **European Aesthetic**: Refined, understated, professional marketplace feel
+4. **Bright & Inviting**: Cream backgrounds and sunny accents make the marketplace welcoming and approachable
 
 ---
 
@@ -25,14 +26,27 @@
 ---
 
 ## Color Palette
-**Neutral-First Approach**: Bikeflip uses a very neutral, clean palette
+**Warm & Energetic Approach**: Inspired by GoBike Singapore's vibrant, outdoor-focused aesthetic
 
-- **Primary Action**: Bright green/teal (#10B981 or similar) for CTAs
-- **Background**: Clean white (#FFFFFF)
-- **Text**: Dark gray for readability
-- **Borders**: Very light gray, minimal contrast
-- **Cards**: White with subtle shadows, no heavy borders
-- **Accent**: Minimal use of brand color, mostly neutral grays
+### Dual Palette Strategy
+
+**Brand Colors (Non-Interactive/Marketing):**
+- **Hero Orange**: #f67f00 (GoBike's signature vibrant orange) - use for hero images, illustrations, non-interactive graphics
+- **Background**: Warm cream/pale yellow (#fffdd4) - inviting and bright
+- **Card/Surface**: Light beige (#faf3eb) - subtle depth and warmth
+- **Accent Yellow**: #f7db01 (bright yellow) - use for highlights, icons, decorative elements
+
+**Accessible UI Colors (Interactive Elements):**
+- **Primary Buttons/CTAs**: Darker orange (HSL 31 100% 30%) with white text - meets WCAG AA contrast standards
+- **Secondary Buttons**: Bright yellow background with dark text - optimal readability
+- **Text on Cream**: Dark warm gray (#483820) for comfortable reading
+
+### Accessibility Notes
+- Interactive elements (buttons, links, form controls) use the darker orange variant to ensure 4.5:1 contrast ratio
+- Non-interactive brand elements can use the brighter #f67f00 orange for maximum visual impact
+- This dual approach maintains GoBike's energetic brand identity while ensuring usability for all users
+
+**Overall Feel**: Bright, energetic, adventurous - perfect for outdoor cycling marketplace
 
 ---
 
@@ -156,11 +170,12 @@
 - Gap between items
 
 ### CTA Buttons
-- Primary: Green/teal background, white text
-- Secondary: White background, green border
-- Minimal rounding
-- Good padding
-- Clear hover states
+- Primary: Accessible dark orange (HSL 31 100% 30%), white text - meets WCAG AA standards
+- Secondary: Bright yellow background (#f7db01), dark warm text for optimal readability
+- Alternative: Light secondary buttons with minimal color, clear borders
+- Minimal rounding (rounded-md)
+- Good padding for touch targets
+- Clear hover states with subtle elevation effects
 
 ---
 
