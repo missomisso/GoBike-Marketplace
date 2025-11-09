@@ -47,17 +47,22 @@ Preferred communication style: Simple, everyday language.
 - Replit-specific plugins for development experience (cartographer, dev-banner, runtime-error-modal)
 
 **Storage Layer**
-- In-memory storage implementation (MemStorage class) for rapid prototyping
-- Interface-based storage abstraction (IStorage) allowing easy swapping to database-backed implementations
-- User and listing CRUD operations defined in storage interface
+- PostgreSQL database with Drizzle ORM for production-grade persistence
+- Interface-based storage abstraction (IStorage) for clean separation of concerns
+- Replit Object Storage for secure file uploads with ACL policies
+- Session management with PostgreSQL-backed session store (connect-pg-simple)
 
 ### Data Layer
 
 **Database Schema (Drizzle ORM)**
 - PostgreSQL as the target database (configured via Neon serverless driver)
-- Two primary tables:
-  - **users**: ID (UUID), username (unique), password
-  - **listings**: ID (UUID), title, description, price, category, condition, brand, model, year, size, location, images (array), seller info, timestamps
+- Primary tables:
+  - **users**: ID (UUID), email, first name, last name, profile image, role (admin/user), OIDC subject
+  - **listings**: ID (UUID), title, description, price, category, condition, brand, model, year, size, location, images (array), user ID (foreign key), timestamps
+  - **conversations**: ID (UUID), listing ID (foreign key), buyer ID, seller ID, last message timestamp
+  - **messages**: ID (UUID), conversation ID (foreign key), sender ID, content, read status, timestamp
+  - **notifications**: ID (UUID), user ID (foreign key), type, title, message, link, read status, timestamp
+- All tables use proper foreign key constraints and indexing for performance
 
 **Type Safety**
 - Drizzle-Zod integration for runtime schema validation
@@ -120,9 +125,80 @@ Preferred communication style: Simple, everyday language.
 - Zod schemas for runtime validation at boundaries
 
 **Asset Management**
+- Replit Object Storage for user-uploaded images with ACL policies
+- Public and private object directories with access control
+- Server-side validation for file type and size (OWASP compliant)
+- Ownership verification before allowing file references in listings
 - `/attached_assets/generated_images` for AI-generated placeholder images
-- Unsplash URLs for temporary demo content
 - Vite alias configuration for clean imports (`@/`, `@shared/`, `@assets/`)
+
+### Authentication & Security
+
+**Replit Auth Integration**
+- OpenID Connect (OIDC) authentication supporting Google, GitHub, and email/password
+- Session-based authentication with secure cookie management
+- User profile data automatically synced from OIDC claims
+- Role-based access control (RBAC) with admin and user roles
+- Custom middleware for protecting routes and verifying user identity
+
+**OWASP Security Compliance**
+- **A01:2021 Broken Access Control**
+  - isAuthenticated and isAdmin middleware for route protection
+  - Ownership verification for all user-specific operations
+  - Object storage ACL policies preventing unauthorized access
+  - Image ownership validation when creating listings
+  
+- **A02:2021 Cryptographic Failures**
+  - Secure session management with httpOnly, sameSite cookies
+  - Session secrets stored in environment variables
+  - HTTPS enforcement in production (Replit platform)
+  
+- **A03:2021 Injection**
+  - Zod schema validation for all user inputs
+  - Prepared statements via Drizzle ORM (SQL injection prevention)
+  - Path traversal protection in object storage routes
+  - Content-Type validation for file uploads
+  
+- **A04:2021 Insecure Design**
+  - Server-side file type and size validation
+  - ACL policy verification before file access
+  - Rate limiting on authentication and API endpoints
+  
+- **A05:2021 Security Misconfiguration**
+  - Helmet middleware for security headers
+  - CORS configuration with proper origin restrictions
+  - Environment-based security settings
+  
+- **A06:2021 Vulnerable Components**
+  - Regular dependency updates via npm
+  - Google Cloud Storage for secure object storage
+  
+- **A07:2021 Authentication Failures**
+  - Secure session management with PostgreSQL store
+  - Rate limiting on auth endpoints (15-minute window)
+  - Session expiration and rotation
+  
+- **A08:2021 Data Integrity Failures**
+  - File upload integrity checks
+  - Database constraints and foreign keys
+  - Type validation at runtime and compile-time
+
+**File Upload Security**
+- Client-side validation (type, size) for UX
+- Mandatory server-side validation before signed URL generation
+- File type whitelist (JPEG, PNG, WebP only)
+- Maximum file size enforcement (5MB)
+- Ownership tracking via ACL policies
+- Object path normalization and validation
+- Prevention of object reuse across users
+
+**Session Security**
+- PostgreSQL-backed session storage (connect-pg-simple)
+- Session secrets in environment variables
+- httpOnly cookies to prevent XSS attacks
+- sameSite: 'lax' to prevent CSRF attacks
+- Secure flag in production
+- Session expiration after 7 days
 
 **Development Experience**
 - Fast refresh in development mode

@@ -101,6 +101,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
           error: fromZodError(result.error).message,
         });
       }
+
+      // OWASP: Verify all image paths belong to the authenticated user
+      const objectStorageService = new ObjectStorageService();
+      for (const imagePath of result.data.images || []) {
+        try {
+          const objectFile = await objectStorageService.getObjectEntityFile(imagePath);
+          const canAccess = await objectStorageService.canAccessObjectEntity({
+            userId,
+            objectFile,
+            requestedPermission: undefined,
+          });
+
+          if (!canAccess) {
+            return res.status(403).json({ 
+              error: "You don't have permission to use one or more of the uploaded images" 
+            });
+          }
+        } catch (error) {
+          console.error("Image validation error:", error);
+          return res.status(400).json({ 
+            error: "One or more image paths are invalid" 
+          });
+        }
+      }
       
       const listing = await storage.createListing(result.data);
       res.status(201).json(listing);
@@ -314,23 +338,80 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/objects/upload", isAuthenticated, async (_req, res) => {
-    const objectStorageService = new ObjectStorageService();
-    const uploadURL = await objectStorageService.getObjectEntityUploadURL();
-    res.json({ uploadURL });
+  app.post("/api/objects/upload", isAuthenticated, async (req: any, res) => {
+    try {
+      const { contentType, fileSizeMB } = req.body || {};
+      
+      // OWASP: Server-side file type validation
+      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+      if (!contentType || !allowedTypes.includes(contentType)) {
+        return res.status(400).json({ 
+          error: "Invalid file type. Only JPEG, PNG, and WebP images are allowed." 
+        });
+      }
+
+      // OWASP: Server-side file size validation
+      const maxSizeMB = 5;
+      if (!fileSizeMB || fileSizeMB > maxSizeMB) {
+        return res.status(400).json({ 
+          error: `File size must not exceed ${maxSizeMB}MB` 
+        });
+      }
+
+      const userId = req.user?.claims?.sub;
+      if (!userId) {
+        return res.status(401).json({ error: "Unauthorized" });
+      }
+
+      const objectStorageService = new ObjectStorageService();
+      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
+      
+      // Return upload URL with metadata for verification
+      res.json({ 
+        uploadURL,
+        userId, // Include for client-side tracking
+      });
+    } catch (error) {
+      console.error("Error creating upload URL:", error);
+      res.status(500).json({ error: "Failed to create upload URL" });
+    }
   });
 
   app.put("/api/listing-images", isAuthenticated, async (req: any, res) => {
-    if (!req.body.imageURL) {
-      return res.status(400).json({ error: "imageURL is required" });
-    }
-
-    const userId = req.user?.claims?.sub;
-
     try {
+      const { imageURL } = req.body;
+      
+      if (!imageURL) {
+        return res.status(400).json({ error: "imageURL is required" });
+      }
+
+      const userId = req.user?.claims?.sub;
+      if (!userId) {
+        return res.status(401).json({ error: "Unauthorized" });
+      }
+
       const objectStorageService = new ObjectStorageService();
+      
+      // OWASP: Verify object path belongs to user's upload directory
+      const normalizedPath = objectStorageService.normalizeObjectEntityPath(imageURL);
+      
+      // Security: Ensure path starts with /objects/ to prevent path traversal
+      if (!normalizedPath.startsWith("/objects/")) {
+        return res.status(400).json({ error: "Invalid object path" });
+      }
+
+      // Get object file to verify it exists
+      let objectFile;
+      try {
+        objectFile = await objectStorageService.getObjectEntityFile(normalizedPath);
+      } catch (error) {
+        console.error("Object not found:", error);
+        return res.status(404).json({ error: "Object not found" });
+      }
+
+      // Set ACL policy with authenticated user as owner
       const objectPath = await objectStorageService.trySetObjectEntityAclPolicy(
-        req.body.imageURL,
+        imageURL,
         {
           owner: userId,
           visibility: "public",

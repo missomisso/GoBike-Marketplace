@@ -56,8 +56,13 @@ export default function ObjectUploader({
     setIsUploading(true);
 
     try {
-      const uploadResponse = await apiRequest("POST", "/api/objects/upload");
-      const uploadData = (await uploadResponse.json()) as { uploadURL: string };
+      // OWASP: Send file metadata to server for validation
+      const fileSizeMB = file.size / (1024 * 1024);
+      const uploadResponse = await apiRequest("POST", "/api/objects/upload", {
+        contentType: file.type,
+        fileSizeMB,
+      });
+      const uploadData = (await uploadResponse.json()) as { uploadURL: string; userId: string };
 
       await fetch(uploadData.uploadURL, {
         method: "PUT",
