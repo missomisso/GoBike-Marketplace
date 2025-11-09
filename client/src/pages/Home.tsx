@@ -7,10 +7,13 @@ import AboutSection from "@/components/AboutSection";
 import BlogCarousel from "@/components/BlogCarousel";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
+import { useQuery } from "@tanstack/react-query";
+import type { Listing } from "@shared/schema";
 import mountainImage from "@assets/generated_images/Mountain_bike_category_f7222905.png";
 import roadImage from "@assets/generated_images/Road_bike_category_f691ed17.png";
 import electricImage from "@assets/generated_images/Electric_bike_category_17e4e1d4.png";
 import kidsImage from "@assets/generated_images/Kids_bike_category_d2c2642f.png";
+import { useLocation } from "wouter";
 
 const categories = [
   {
@@ -109,6 +112,23 @@ const featuredBikes = [
 ];
 
 export default function Home() {
+  const [, setLocation] = useLocation();
+  
+  const { data: listings, isLoading } = useQuery<Listing[]>({
+    queryKey: ["/api/listings"],
+  });
+
+  const transformedListings = listings?.map(listing => ({
+    id: listing.id,
+    title: listing.title,
+    price: listing.price,
+    condition: listing.condition,
+    size: listing.size || "N/A",
+    image: listing.images?.[0] || "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?w=800&h=600&fit=crop",
+    sellerName: "Seller",
+    sellerAvatar: undefined,
+  })) || [];
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -134,7 +154,17 @@ export default function Home() {
           </div>
         </section>
 
-        <BikeCarousel title="Selected Bicycles" bikes={featuredBikes} />
+        {isLoading ? (
+          <div className="py-16 text-center">
+            <p className="text-muted-foreground">Loading listings...</p>
+          </div>
+        ) : transformedListings.length > 0 ? (
+          <BikeCarousel title="Featured Listings" bikes={transformedListings} />
+        ) : (
+          <div className="py-16 text-center">
+            <p className="text-muted-foreground">No listings available yet. Be the first to list your bike!</p>
+          </div>
+        )}
 
         <section className="py-16" style={{ backgroundColor: '#f7db01' }}>
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -155,7 +185,7 @@ export default function Home() {
                 </p>
                 <Button
                   size="lg"
-                  onClick={() => console.log("Sell your bike clicked")}
+                  onClick={() => setLocation("/create")}
                   data-testid="button-sell-bike"
                 >
                   Sell your bike

@@ -56,29 +56,26 @@ export default function ObjectUploader({
     setIsUploading(true);
 
     try {
-      // OWASP: Send file metadata to server for validation
-      const fileSizeMB = file.size / (1024 * 1024);
-      const uploadResponse = await apiRequest("POST", "/api/objects/upload", {
-        contentType: file.type,
-        fileSizeMB,
-      });
-      const uploadData = (await uploadResponse.json()) as { uploadURL: string; userId: string };
+      // Create FormData and append file
+      const formData = new FormData();
+      formData.append("file", file);
 
-      await fetch(uploadData.uploadURL, {
-        method: "PUT",
-        body: file,
-        headers: {
-          "Content-Type": file.type,
-        },
+      // Upload directly to backend which handles validation and storage
+      const response = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+        credentials: "include", // Include session cookie
       });
 
-      const aclResponse = await apiRequest("PUT", "/api/listing-images", {
-        imageURL: uploadData.uploadURL,
-      });
-      const aclData = (await aclResponse.json()) as { objectPath: string };
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || "Upload failed");
+      }
+
+      const data = (await response.json()) as { objectPath: string; message: string };
 
       setPreviewUrl(URL.createObjectURL(file));
-      onUploadComplete(aclData.objectPath);
+      onUploadComplete(data.objectPath);
 
       toast({
         title: "Upload successful",

@@ -1,4 +1,4 @@
-import type { Express } from "express";
+import type { Express, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertListingSchema, insertMessageSchema } from "@shared/schema";
@@ -8,6 +8,10 @@ import rateLimit from "express-rate-limit";
 import helmet from "helmet";
 import { z } from "zod";
 import { ObjectStorageService, ObjectNotFoundError } from "./objectStorage";
+import multer from "multer";
+import { randomUUID } from "crypto";
+import { Readable } from "stream";
+import { fileTypeFromBuffer } from "file-type";
 
 // OWASP Security: Rate limiting for API endpoints
 const apiLimiter = rateLimit({
@@ -338,94 +342,124 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/objects/upload", isAuthenticated, async (req: any, res) => {
-    try {
-      const { contentType, fileSizeMB } = req.body || {};
-      
-      // OWASP: Server-side file type validation
-      const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
-      if (!contentType || !allowedTypes.includes(contentType)) {
-        return res.status(400).json({ 
-          error: "Invalid file type. Only JPEG, PNG, and WebP images are allowed." 
-        });
-      }
-
-      // OWASP: Server-side file size validation
-      const maxSizeMB = 5;
-      if (!fileSizeMB || fileSizeMB > maxSizeMB) {
-        return res.status(400).json({ 
-          error: `File size must not exceed ${maxSizeMB}MB` 
-        });
-      }
-
-      const userId = req.user?.claims?.sub;
-      if (!userId) {
-        return res.status(401).json({ error: "Unauthorized" });
-      }
-
-      const objectStorageService = new ObjectStorageService();
-      const uploadURL = await objectStorageService.getObjectEntityUploadURL();
-      
-      // Return upload URL with metadata for verification
-      res.json({ 
-        uploadURL,
-        userId, // Include for client-side tracking
-      });
-    } catch (error) {
-      console.error("Error creating upload URL:", error);
-      res.status(500).json({ error: "Failed to create upload URL" });
-    }
+  // OWASP-compliant secure file upload with server-side validation
+  const upload = multer({
+    storage: multer.memoryStorage(),
+    limits: {
+      fileSize: 5 * 1024 * 1024, // 5MB limit
+      files: 1,
+    },
   });
 
-  app.put("/api/listing-images", isAuthenticated, async (req: any, res) => {
-    try {
-      const { imageURL } = req.body;
-      
-      if (!imageURL) {
-        return res.status(400).json({ error: "imageURL is required" });
+  // Multer error handler middleware
+  const handleMulterError = (
+    err: any,
+    _req: any,
+    res: Response,
+    next: Function,
+  ) => {
+    if (err instanceof multer.MulterError) {
+      if (err.code === "LIMIT_FILE_SIZE") {
+        return res.status(400).json({ error: "File size exceeds 5MB limit" });
       }
-
-      const userId = req.user?.claims?.sub;
-      if (!userId) {
-        return res.status(401).json({ error: "Unauthorized" });
+      if (err.code === "LIMIT_UNEXPECTED_FILE") {
+        return res.status(400).json({ error: "Unexpected file field" });
       }
+      return res.status(400).json({ error: `Upload error: ${err.message}` });
+    }
+    if (err) {
+      return res.status(400).json({ error: err.message || "Upload failed" });
+    }
+    next();
+  };
 
-      const objectStorageService = new ObjectStorageService();
-      
-      // OWASP: Verify object path belongs to user's upload directory
-      const normalizedPath = objectStorageService.normalizeObjectEntityPath(imageURL);
-      
-      // Security: Ensure path starts with /objects/ to prevent path traversal
-      if (!normalizedPath.startsWith("/objects/")) {
-        return res.status(400).json({ error: "Invalid object path" });
-      }
-
-      // Get object file to verify it exists
-      let objectFile;
+  app.post(
+    "/api/upload",
+    isAuthenticated,
+    apiLimiter,
+    upload.single("file"),
+    handleMulterError,
+    async (req: any, res) => {
       try {
-        objectFile = await objectStorageService.getObjectEntityFile(normalizedPath);
-      } catch (error) {
-        console.error("Object not found:", error);
-        return res.status(404).json({ error: "Object not found" });
-      }
+        if (!req.file) {
+          return res.status(400).json({ error: "No file uploaded" });
+        }
 
-      // Set ACL policy with authenticated user as owner
-      const objectPath = await objectStorageService.trySetObjectEntityAclPolicy(
-        imageURL,
-        {
+        const userId = req.user?.claims?.sub;
+        if (!userId) {
+          return res.status(401).json({ error: "Unauthorized" });
+        }
+
+        // OWASP: Validate actual file content using magic numbers (file signatures)
+        const fileType = await fileTypeFromBuffer(req.file.buffer);
+        const allowedMimeTypes = ["image/jpeg", "image/png", "image/webp"];
+        const allowedExtensions = ["jpg", "jpeg", "png", "webp"];
+
+        if (
+          !fileType ||
+          !allowedMimeTypes.includes(fileType.mime) ||
+          !allowedExtensions.includes(fileType.ext)
+        ) {
+          return res.status(400).json({
+            error:
+              "Invalid file type. Only JPEG, PNG, and WebP images are allowed.",
+          });
+        }
+
+        const objectStorageService = new ObjectStorageService();
+        const privateDir = objectStorageService.getPrivateObjectDir();
+
+        // Generate unique filename using validated extension
+        const fileId = randomUUID();
+        const fileExtension = fileType.ext;
+        const objectPath = `${privateDir}/uploads/${fileId}.${fileExtension}`;
+
+        // Parse bucket and object name
+        const parts = objectPath.split("/");
+        const bucketName = parts[1];
+        const objectName = parts.slice(2).join("/");
+
+        // Upload file to object storage with proper ACL
+        const { objectStorageClient } = await import("./objectStorage");
+        const bucket = objectStorageClient.bucket(bucketName);
+        const file = bucket.file(objectName);
+
+        // Create readable stream from buffer
+        const stream = Readable.from(req.file.buffer);
+
+        await new Promise((resolve, reject) => {
+          stream
+            .pipe(
+              file.createWriteStream({
+                metadata: {
+                  contentType: fileType.mime, // Use validated MIME type
+                },
+              })
+            )
+            .on("error", reject)
+            .on("finish", resolve);
+        });
+
+        // Set ACL policy with authenticated user as owner
+        const { setObjectAclPolicy } = await import("./objectAcl");
+        await setObjectAclPolicy(file, {
           owner: userId,
           visibility: "public",
-        },
-      );
+        });
 
-      res.status(200).json({
-        objectPath: objectPath,
-      });
-    } catch (error) {
-      console.error("Error setting listing image:", error);
-      res.status(500).json({ error: "Internal server error" });
+        // Return normalized object path
+        const normalizedPath = `/objects/uploads/${fileId}.${fileExtension}`;
+
+        res.status(200).json({
+          objectPath: normalizedPath,
+          message: "File uploaded successfully",
+        });
+      } catch (error: any) {
+        console.error("Upload error:", error);
+        res.status(500).json({ error: "Failed to upload file" });
+      }
     }
-  });
+  );
 
   // Admin routes
   app.get("/api/admin/users", isAdmin, async (_req, res) => {
