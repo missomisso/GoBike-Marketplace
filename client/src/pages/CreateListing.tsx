@@ -1,10 +1,10 @@
-import { useState } from "react";
 import { useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ObjectUploader from "@/components/ObjectUploader";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -15,9 +15,10 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { insertListingSchema } from "@shared/schema";
+import { X } from "lucide-react";
 
 const formSchema = insertListingSchema.extend({
-  images: z.string().url().array().min(1, "At least one image is required"),
+  images: z.string().array().min(1, "At least one image is required"),
   price: z.coerce.number().min(1, "Price must be greater than 0"),
   year: z.coerce.number().min(1900).max(new Date().getFullYear() + 1).optional().or(z.literal("")),
 });
@@ -27,7 +28,6 @@ type FormData = z.infer<typeof formSchema>;
 export default function CreateListing() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [imageUrl, setImageUrl] = useState("");
 
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
@@ -43,8 +43,6 @@ export default function CreateListing() {
       size: "",
       location: "",
       images: [],
-      sellerName: "",
-      sellerAvatar: "",
     },
   });
 
@@ -77,12 +75,9 @@ export default function CreateListing() {
     createMutation.mutate(data);
   };
 
-  const addImage = () => {
-    if (imageUrl && imageUrl.startsWith("http")) {
-      const currentImages = form.getValues("images");
-      form.setValue("images", [...currentImages, imageUrl]);
-      setImageUrl("");
-    }
+  const handleImageUpload = (objectPath: string) => {
+    const currentImages = form.getValues("images");
+    form.setValue("images", [...currentImages, objectPath]);
   };
 
   const removeImage = (index: number) => {
@@ -282,70 +277,48 @@ export default function CreateListing() {
 
                   <div className="space-y-3">
                     <FormLabel>Images</FormLabel>
-                    <div className="flex gap-2">
-                      <Input
-                        placeholder="Enter image URL (https://...)"
-                        value={imageUrl}
-                        onChange={(e) => setImageUrl(e.target.value)}
-                        data-testid="input-image-url"
-                      />
-                      <Button type="button" onClick={addImage} variant="secondary" data-testid="button-add-image">
-                        Add
-                      </Button>
-                    </div>
+                    <p className="text-sm text-muted-foreground">
+                      Upload photos of your bike (max 5MB each)
+                    </p>
+                    
+                    <ObjectUploader
+                      onUploadComplete={handleImageUpload}
+                      maxSizeMB={5}
+                      acceptedTypes={["image/jpeg", "image/png", "image/webp"]}
+                    />
+                    
                     {form.formState.errors.images && (
                       <p className="text-sm font-medium text-destructive">{form.formState.errors.images.message}</p>
                     )}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3">
-                      {form.watch("images").map((url, index) => (
-                        <div key={index} className="relative group">
-                          <img
-                            src={url}
-                            alt={`Bike ${index + 1}`}
-                            className="w-full h-24 object-cover rounded-md"
-                          />
-                          <Button
-                            type="button"
-                            variant="destructive"
-                            size="sm"
-                            className="absolute top-1 right-1 opacity-0 group-hover:opacity-100"
-                            onClick={() => removeImage(index)}
-                            data-testid={`button-remove-image-${index}`}
-                          >
-                            ×
-                          </Button>
+                    
+                    {form.watch("images").length > 0 && (
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium">Uploaded Images ({form.watch("images").length})</p>
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                          {form.watch("images").map((path, index) => (
+                            <div key={index} className="relative group">
+                              <img
+                                src={path}
+                                alt={`Bike ${index + 1}`}
+                                className="w-full h-24 object-cover rounded-md border"
+                                data-testid={`img-uploaded-${index}`}
+                              />
+                              <Button
+                                type="button"
+                                variant="destructive"
+                                size="icon"
+                                className="absolute top-1 right-1 h-6 w-6"
+                                onClick={() => removeImage(index)}
+                                data-testid={`button-remove-image-${index}`}
+                              >
+                                <X className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
+                      </div>
+                    )}
                   </div>
-
-                  <FormField
-                    control={form.control}
-                    name="sellerName"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Your Name</FormLabel>
-                        <FormControl>
-                          <Input placeholder="John Doe" {...field} data-testid="input-seller-name" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-
-                  <FormField
-                    control={form.control}
-                    name="sellerAvatar"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Avatar URL (Optional)</FormLabel>
-                        <FormControl>
-                          <Input placeholder="https://..." {...field} value={field.value || ""} data-testid="input-seller-avatar" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
 
                   <Button 
                     type="submit" 
