@@ -208,7 +208,7 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
-**November 13, 2025 - Messaging System & Listing Details**
+**November 13, 2025 - Messaging System, Listing Details & My Listings**
 - Implemented listing detail pages with full photo galleries and specifications
 - Built messaging system with conversation list and chat interface
 - Backend conversation/message routes with OWASP security compliance:
@@ -222,3 +222,9 @@ Preferred communication style: Simple, everyday language.
   - Proper SQL type casting with sql.array()
 - Enriched conversation DTOs include participant names, avatars, listing details, and last messages
 - Contact-seller flow: ListingDetail → Messages page with auto-conversation creation
+- Created My Listings page:
+  - Displays user's own listings with status badges
+  - Edit and delete actions with confirmation dialogs
+  - Proper apiRequest usage with cache invalidation
+  - Empty state with "Create First Listing" CTA
+  - Successfully tested with end-to-end playwright tests

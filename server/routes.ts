@@ -501,10 +501,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
   );
 
   // Admin routes
-  app.get("/api/admin/users", isAdmin, async (_req, res) => {
+  app.get("/api/admin/users", isAdmin, async (req, res) => {
     try {
-      // TODO: Implement get all users for admin
-      res.json([]);
+      const { limit, offset, sortBy, sortOrder } = req.query;
+      const users = await storage.getAllUsers({
+        limit: limit ? parseInt(limit as string) : undefined,
+        offset: offset ? parseInt(offset as string) : undefined,
+        sortBy: sortBy as "email" | "createdAt" | "role" | undefined,
+        sortOrder: sortOrder as "asc" | "desc" | undefined,
+      });
+      
+      // Sanitize user data - remove sensitive fields
+      const sanitizedUsers = users.map(user => ({
+        id: user.id,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        profileImage: user.profileImage,
+        role: user.role,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
+      }));
+      
+      res.json(sanitizedUsers);
     } catch (error) {
       console.error("Error fetching users:", error);
       res.status(500).json({ error: "Failed to fetch users" });
@@ -514,14 +533,58 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.put("/api/admin/users/:id/role", isAdmin, async (req, res) => {
     try {
       const { role } = req.body;
+      const userId = req.params.id;
+
+      // Validate role
       if (!role || !["user", "admin"].includes(role)) {
-        return res.status(400).json({ error: "Invalid role" });
+        return res.status(400).json({ error: "Invalid role. Must be 'user' or 'admin'" });
       }
-      // TODO: Implement update user role
-      res.json({ message: "Role updated successfully" });
+
+      // Check if demoting from admin to user
+      if (role === "user") {
+        const targetUser = await storage.getUser(userId);
+        if (targetUser?.role === "admin") {
+          // Prevent demoting the last admin
+          const adminCount = await storage.getAdminCount();
+          if (adminCount <= 1) {
+            return res.status(400).json({ 
+              error: "Cannot demote the last admin. Promote another user to admin first." 
+            });
+          }
+        }
+      }
+
+      // Update user role
+      const updatedUser = await storage.updateUserRole(userId, role);
+      if (!updatedUser) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      // Sanitize response - only return safe fields
+      res.json({ 
+        message: "Role updated successfully",
+        user: {
+          id: updatedUser.id,
+          email: updatedUser.email,
+          role: updatedUser.role,
+        }
+      });
     } catch (error) {
       console.error("Error updating user role:", error);
       res.status(500).json({ error: "Failed to update user role" });
+    }
+  });
+
+  app.get("/api/admin/stats", isAdmin, async (req, res) => {
+    try {
+      const { timeframe } = req.query;
+      const stats = await storage.getAdminStats({
+        timeframe: timeframe as "7d" | "30d" | "all" | undefined,
+      });
+      res.json(stats);
+    } catch (error) {
+      console.error("Error fetching admin stats:", error);
+      res.status(500).json({ error: "Failed to fetch admin stats" });
     }
   });
 

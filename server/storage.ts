@@ -58,6 +58,27 @@ export interface IStorage {
   createNotification(notification: InsertNotification): Promise<Notification>;
   markNotificationAsRead(id: string): Promise<void>;
   getUnreadNotificationCount(userId: string): Promise<number>;
+
+  // Admin operations
+  getAllUsers(options?: {
+    limit?: number;
+    offset?: number;
+    sortBy?: "email" | "createdAt" | "role";
+    sortOrder?: "asc" | "desc";
+  }): Promise<User[]>;
+  updateUserRole(userId: string, role: "user" | "admin"): Promise<User | undefined>;
+  getAdminCount(): Promise<number>;
+  getAdminStats(options?: {
+    timeframe?: "7d" | "30d" | "all";
+  }): Promise<{
+    totalUsers: number;
+    totalListings: number;
+    activeListings: number;
+    soldListings: number;
+    totalMessages: number;
+    listingsByCategory: Record<string, number>;
+    listingsByStatus: Record<string, number>;
+  }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -468,6 +489,126 @@ export class DatabaseStorage implements IStorage {
         and(eq(notifications.userId, userId), eq(notifications.isRead, false)),
       );
     return result.length;
+  }
+
+  // Admin operations
+  async getAllUsers(options?: {
+    limit?: number;
+    offset?: number;
+    sortBy?: "email" | "createdAt" | "role";
+    sortOrder?: "asc" | "desc";
+  }): Promise<User[]> {
+    let query = db.select().from(users);
+
+    // Apply sorting
+    if (options?.sortBy === "email") {
+      query = query.orderBy(
+        options.sortOrder === "desc" ? desc(users.email) : users.email
+      ) as any;
+    } else if (options?.sortBy === "role") {
+      query = query.orderBy(
+        options.sortOrder === "desc" ? desc(users.role) : users.role
+      ) as any;
+    } else {
+      // Default to createdAt
+      query = query.orderBy(
+        options?.sortOrder === "asc" ? users.createdAt : desc(users.createdAt)
+      ) as any;
+    }
+
+    // Apply pagination
+    if (options?.limit) {
+      query = query.limit(options.limit) as any;
+    }
+    if (options?.offset) {
+      query = query.offset(options.offset) as any;
+    }
+
+    return await query;
+  }
+
+  async updateUserRole(
+    userId: string,
+    role: "user" | "admin",
+  ): Promise<User | undefined> {
+    const [user] = await db
+      .update(users)
+      .set({ role, updatedAt: new Date() })
+      .where(eq(users.id, userId))
+      .returning();
+    return user;
+  }
+
+  async getAdminCount(): Promise<number> {
+    const result = await db
+      .select()
+      .from(users)
+      .where(eq(users.role, "admin"));
+    return result.length;
+  }
+
+  async getAdminStats(options?: {
+    timeframe?: "7d" | "30d" | "all";
+  }): Promise<{
+    totalUsers: number;
+    totalListings: number;
+    activeListings: number;
+    soldListings: number;
+    totalMessages: number;
+    listingsByCategory: Record<string, number>;
+    listingsByStatus: Record<string, number>;
+  }> {
+    // Calculate date filter if needed
+    let dateFilter: Date | undefined;
+    if (options?.timeframe === "7d") {
+      dateFilter = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+    } else if (options?.timeframe === "30d") {
+      dateFilter = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    }
+
+    // Get total users
+    const allUsers = await db.select().from(users);
+    const totalUsers = dateFilter
+      ? allUsers.filter((u) => u.createdAt && u.createdAt >= dateFilter).length
+      : allUsers.length;
+
+    // Get all listings
+    const allListings = await db.select().from(listings);
+    const filteredListings = dateFilter
+      ? allListings.filter((l) => l.createdAt && l.createdAt >= dateFilter)
+      : allListings;
+
+    const totalListings = filteredListings.length;
+    const activeListings = filteredListings.filter((l) => l.status === "active").length;
+    const soldListings = filteredListings.filter((l) => l.status === "sold").length;
+
+    // Get total messages
+    const allMessages = await db.select().from(messages);
+    const totalMessages = dateFilter
+      ? allMessages.filter((m) => m.createdAt && m.createdAt >= dateFilter).length
+      : allMessages.length;
+
+    // Group by category
+    const listingsByCategory: Record<string, number> = {};
+    filteredListings.forEach((l) => {
+      listingsByCategory[l.category] = (listingsByCategory[l.category] || 0) + 1;
+    });
+
+    // Group by status
+    const listingsByStatus: Record<string, number> = {};
+    filteredListings.forEach((l) => {
+      listingsByStatus[l.status] = (listingsByStatus[l.status] || 0) + 1;
+    });
+
+    return {
+      totalUsers,
+      totalListings,
+      activeListings,
+      soldListings,
+      totalMessages,
+      listingsByCategory,
+      listingsByStatus,
+    };
   }
 }
 
