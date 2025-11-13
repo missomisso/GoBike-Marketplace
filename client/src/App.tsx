@@ -7,6 +7,7 @@ import Home from "@/pages/Home";
 import CreateListing from "@/pages/CreateListing";
 import ListingDetail from "@/pages/ListingDetail";
 import Messages from "@/pages/Messages";
+import MyListings from "@/pages/MyListings";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/create" component={CreateListing} />
       <Route path="/listing/:id" component={ListingDetail} />
       <Route path="/messages" component={Messages} />
+      <Route path="/my-listings" component={MyListings} />
       <Route component={NotFound} />
     </Switch>
   );

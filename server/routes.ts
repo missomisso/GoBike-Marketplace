@@ -213,14 +213,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Listing not found" });
       }
 
-      // Check if conversation already exists
-      const existingConversations = await storage.getUserConversations(userId);
-      const existing = existingConversations.find(
-        (c: any) => c.listingId === listingId
-      );
+      // Check if conversation already exists (targeted query, not N+1)
+      const existingConversation = await storage.findConversationByListing(listingId, userId);
       
-      if (existing) {
-        return res.json(existing);
+      if (existingConversation) {
+        const enriched = await storage.enrichConversation(existingConversation, userId);
+        return res.json(enriched);
       }
 
       // Create new conversation between buyer and seller
@@ -228,7 +226,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId,
         listing.userId,
       ]);
-      res.status(201).json(conversation);
+      
+      // Enrich conversation before returning
+      const enriched = await storage.enrichConversation(conversation, userId);
+      res.status(201).json(enriched);
     } catch (error) {
       console.error("Error creating conversation:", error);
       res.status(500).json({ error: "Failed to create conversation" });

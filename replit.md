@@ -205,3 +205,20 @@ Preferred communication style: Simple, everyday language.
 - Runtime error overlays
 - Request/response logging middleware
 - Type checking separate from build process (`check` script)
+
+## Recent Changes
+
+**November 13, 2025 - Messaging System & Listing Details**
+- Implemented listing detail pages with full photo galleries and specifications
+- Built messaging system with conversation list and chat interface
+- Backend conversation/message routes with OWASP security compliance:
+  - Participant verification before message send/read (prevents unauthorized access)
+  - Batched data enrichment for conversation lists (6 bounded queries)
+  - DISTINCT ON queries for efficient last-message lookup
+  - Targeted single-conversation enrichment for POST flow (4 queries)
+- Performance optimizations:
+  - O(1) participant membership checks
+  - Single-join query for conversation lookup by listing
+  - Proper SQL type casting with sql.array()
+- Enriched conversation DTOs include participant names, avatars, listing details, and last messages
+- Contact-seller flow: ListingDetail → Messages page with auto-conversation creation

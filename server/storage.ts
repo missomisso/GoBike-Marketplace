@@ -16,7 +16,7 @@ import {
   type InsertNotification,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, and, desc, or, inArray } from "drizzle-orm";
+import { eq, and, desc, or, inArray, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -45,6 +45,8 @@ export interface IStorage {
     participants: string[],
   ): Promise<Conversation>;
   isConversationParticipant(conversationId: string, userId: string): Promise<boolean>;
+  enrichConversation(convo: Conversation, userId: string): Promise<any>;
+  findConversationByListing(listingId: string, userId: string): Promise<Conversation | undefined>;
 
   // Message operations
   getConversationMessages(conversationId: string): Promise<Message[]>;
@@ -165,7 +167,105 @@ export class DatabaseStorage implements IStorage {
     return !!participant;
   }
 
+  async findConversationByListing(listingId: string, userId: string): Promise<Conversation | undefined> {
+    // Single join query to find conversation by listing + participant
+    const result = await db
+      .select({
+        id: conversations.id,
+        listingId: conversations.listingId,
+        createdAt: conversations.createdAt,
+        updatedAt: conversations.updatedAt,
+      })
+      .from(conversations)
+      .innerJoin(
+        conversationParticipants,
+        eq(conversations.id, conversationParticipants.conversationId)
+      )
+      .where(
+        and(
+          eq(conversations.listingId, listingId),
+          eq(conversationParticipants.userId, userId)
+        )
+      )
+      .limit(1);
+
+    if (result.length === 0) {
+      return undefined;
+    }
+
+    return result[0] as Conversation;
+  }
+
+  async enrichConversation(convo: Conversation, userId: string): Promise<any> {
+    // Reuse batched enrichment logic with single conversation for consistency
+    const conversationIds = [convo.id];
+
+    // Batch-load participants (single conversation)
+    const allParticipants = await db
+      .select()
+      .from(conversationParticipants)
+      .where(inArray(conversationParticipants.conversationId, conversationIds));
+
+    const otherParticipantId = allParticipants.find((p) => p.userId !== userId)?.userId;
+
+    // Batch-load user profile (single user)
+    let otherParticipant = { id: "unknown", name: "Unknown User", avatar: undefined };
+    if (otherParticipantId) {
+      const [user] = await db
+        .select()
+        .from(users)
+        .where(eq(users.id, otherParticipantId));
+      if (user) {
+        otherParticipant = {
+          id: user.id,
+          name: `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.email || "Unknown",
+          avatar: user.profileImageUrl || undefined,
+        };
+      }
+    }
+
+    // Batch-load listing (single listing)
+    let listingTitle, listingImage;
+    if (convo.listingId) {
+      const [listing] = await db
+        .select()
+        .from(listings)
+        .where(eq(listings.id, convo.listingId));
+      if (listing) {
+        listingTitle = listing.title;
+        listingImage = listing.images?.[0];
+      }
+    }
+
+    // Batch-load last message using DISTINCT ON (single conversation)
+    const lastMessages = await db.execute<{
+      conversation_id: string;
+      content: string;
+      created_at: Date;
+    }>(sql`
+      SELECT DISTINCT ON (conversation_id) 
+        conversation_id,
+        content,
+        created_at
+      FROM messages
+      WHERE conversation_id = ANY(${sql.array(conversationIds)}::uuid[])
+      ORDER BY conversation_id, created_at DESC
+    `);
+
+    const lastMsg = lastMessages.rows[0];
+
+    return {
+      ...convo,
+      otherParticipant,
+      listingTitle,
+      listingImage,
+      lastMessage: lastMsg?.content,
+      lastMessageAt: lastMsg?.created_at,
+    };
+  }
+
   async getUserConversations(userId: string): Promise<any[]> {
+    // Step 1: Get user's conversations
     const userParticipations = await db
       .select()
       .from(conversationParticipants)
@@ -183,68 +283,97 @@ export class DatabaseStorage implements IStorage {
       .where(inArray(conversations.id, conversationIds))
       .orderBy(desc(conversations.updatedAt));
 
-    // Enrich conversations with participant and listing data
-    const enriched = await Promise.all(
-      userConversations.map(async (convo) => {
-        // Get all participants
-        const participants = await db
-          .select()
-          .from(conversationParticipants)
-          .where(eq(conversationParticipants.conversationId, convo.id));
+    if (userConversations.length === 0) {
+      return [];
+    }
 
-        // Find other participant
-        const otherParticipantId = participants.find(
-          (p) => p.userId !== userId
-        )?.userId;
+    // Step 2: Batch-load all participants for these conversations
+    const allParticipants = await db
+      .select()
+      .from(conversationParticipants)
+      .where(inArray(conversationParticipants.conversationId, conversationIds));
 
-        let otherParticipant = { id: "unknown", name: "Unknown User", avatar: undefined };
-        if (otherParticipantId) {
-          const [user] = await db
-            .select()
-            .from(users)
-            .where(eq(users.id, otherParticipantId));
-          if (user) {
-            otherParticipant = {
-              id: user.id,
-              name: `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.email || "Unknown",
-              avatar: user.profileImageUrl || undefined,
-            };
-          }
-        }
+    // Group participants by conversation and find counterparties
+    const participantsByConvo = new Map<string, string>();
+    for (const participant of allParticipants) {
+      if (participant.userId !== userId) {
+        participantsByConvo.set(participant.conversationId, participant.userId);
+      }
+    }
 
-        // Get listing details if available
-        let listingTitle, listingImage;
-        if (convo.listingId) {
-          const [listing] = await db
-            .select()
-            .from(listings)
-            .where(eq(listings.id, convo.listingId));
-          if (listing) {
-            listingTitle = listing.title;
-            listingImage = listing.images?.[0];
-          }
-        }
+    // Step 3: Batch-load user profiles for all counterparties
+    const counterpartyIds = Array.from(new Set(participantsByConvo.values()));
+    const counterpartyProfiles = counterpartyIds.length > 0
+      ? await db.select().from(users).where(inArray(users.id, counterpartyIds))
+      : [];
 
-        // Get last message
-        const [lastMsg] = await db
-          .select()
-          .from(messages)
-          .where(eq(messages.conversationId, convo.id))
-          .orderBy(desc(messages.createdAt))
-          .limit(1);
-
-        return {
-          ...convo,
-          otherParticipant,
-          listingTitle,
-          listingImage,
-          lastMessage: lastMsg?.content,
-          lastMessageAt: lastMsg?.createdAt,
-        };
-      })
+    const profileMap = new Map(
+      counterpartyProfiles.map((u) => [
+        u.id,
+        {
+          id: u.id,
+          name: `${u.firstName || ""} ${u.lastName || ""}`.trim() || u.email || "Unknown",
+          avatar: u.profileImageUrl || undefined,
+        },
+      ])
     );
 
-    return enriched;
+    // Step 4: Batch-load listings
+    const listingIds = userConversations
+      .map((c) => c.listingId)
+      .filter((id): id is string => id !== null);
+    
+    const listingData = listingIds.length > 0
+      ? await db.select().from(listings).where(inArray(listings.id, listingIds))
+      : [];
+
+    const listingMap = new Map(
+      listingData.map((l) => [l.id, { title: l.title, image: l.images?.[0] }])
+    );
+
+    // Step 5: Batch-load last messages using DISTINCT ON for efficiency
+    const lastMessages = conversationIds.length > 0
+      ? await db.execute<{
+          conversation_id: string;
+          content: string;
+          created_at: Date;
+        }>(sql`
+          SELECT DISTINCT ON (conversation_id) 
+            conversation_id,
+            content,
+            created_at
+          FROM messages
+          WHERE conversation_id = ANY(${sql.array(conversationIds)}::uuid[])
+          ORDER BY conversation_id, created_at DESC
+        `)
+      : { rows: [] };
+
+    const lastMessageMap = new Map(
+      lastMessages.rows.map((msg) => [
+        msg.conversation_id,
+        { content: msg.content, createdAt: msg.created_at },
+      ])
+    );
+
+    // Step 6: Assemble enriched DTOs
+    return userConversations.map((convo) => {
+      const otherParticipantId = participantsByConvo.get(convo.id);
+      const otherParticipant = otherParticipantId
+        ? profileMap.get(otherParticipantId) || { id: "unknown", name: "Unknown User", avatar: undefined }
+        : { id: "unknown", name: "Unknown User", avatar: undefined };
+
+      const listing = convo.listingId ? listingMap.get(convo.listingId) : undefined;
+      const lastMsg = lastMessageMap.get(convo.id);
+
+      return {
+        ...convo,
+        otherParticipant,
+        listingTitle: listing?.title,
+        listingImage: listing?.image,
+        lastMessage: lastMsg?.content,
+        lastMessageAt: lastMsg?.createdAt,
+      };
+    });
   }
 
   async createConversation(
