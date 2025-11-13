@@ -31,7 +31,7 @@ export default function Header() {
 
   return (
     <header
-      className="border-b sticky top-0 z-50"
+      className="sticky top-0 z-50"
       style={{ backgroundColor: "#f67f00" }}
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
