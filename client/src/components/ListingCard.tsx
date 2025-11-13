@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { useLocation } from "wouter";
 
 interface ListingCardProps {
   id: string;
@@ -22,6 +23,8 @@ export default function ListingCard({
   sellerName,
   sellerAvatar,
 }: ListingCardProps) {
+  const [, setLocation] = useLocation();
+  
   const sellerInitials = (sellerName || "")
     .split(" ")
     .map((n) => n[0])
@@ -32,7 +35,7 @@ export default function ListingCard({
   return (
     <Card
       className="overflow-hidden hover-elevate active-elevate-2 cursor-pointer transition-all border-0 shadow-sm"
-      onClick={() => console.log("Listing clicked:", id)}
+      onClick={() => setLocation(`/listing/${id}`)}
       data-testid={`card-listing-${id}`}
     >
       <div className="aspect-[4/3] relative overflow-hidden bg-muted">

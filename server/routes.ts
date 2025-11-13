@@ -201,17 +201,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/conversations", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
-      const { listingId, recipientId } = req.body;
+      const { listingId } = req.body;
 
-      if (!listingId || !recipientId) {
-        return res
-          .status(400)
-          .json({ error: "listingId and recipientId are required" });
+      if (!listingId) {
+        return res.status(400).json({ error: "listingId is required" });
       }
 
+      // Get the listing to find the seller (recipient)
+      const listing = await storage.getListing(listingId);
+      if (!listing) {
+        return res.status(404).json({ error: "Listing not found" });
+      }
+
+      // Check if conversation already exists
+      const existingConversations = await storage.getUserConversations(userId);
+      const existing = existingConversations.find(
+        (c: any) => c.listingId === listingId
+      );
+      
+      if (existing) {
+        return res.json(existing);
+      }
+
+      // Create new conversation between buyer and seller
       const conversation = await storage.createConversation(listingId, [
         userId,
-        recipientId,
+        listing.userId,
       ]);
       res.status(201).json(conversation);
     } catch (error) {
@@ -226,7 +241,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     isAuthenticated,
     async (req: any, res) => {
       try {
+        const userId = req.user.claims.sub;
         const conversationId = req.params.id;
+
+        // OWASP Security: Verify user is participant in conversation
+        const isParticipant = await storage.isConversationParticipant(conversationId, userId);
+        
+        if (!isParticipant) {
+          return res.status(403).json({ error: "You are not a participant in this conversation" });
+        }
+
         const messages = await storage.getConversationMessages(conversationId);
         res.json(messages);
       } catch (error) {
@@ -236,13 +260,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     },
   );
 
-  app.post("/api/messages", isAuthenticated, async (req: any, res) => {
+  app.post("/api/conversations/:id/messages", isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
+      const conversationId = req.params.id;
+      const { content } = req.body;
+
+      if (!content || !content.trim()) {
+        return res.status(400).json({ error: "Message content is required" });
+      }
+
+      // OWASP Security: Verify user is participant in conversation
+      const isParticipant = await storage.isConversationParticipant(conversationId, userId);
+      
+      if (!isParticipant) {
+        return res.status(403).json({ error: "You are not a participant in this conversation" });
+      }
 
       const result = insertMessageSchema.safeParse({
-        ...req.body,
+        conversationId,
         senderId: userId,
+        content: content.trim(),
       });
 
       if (!result.success) {

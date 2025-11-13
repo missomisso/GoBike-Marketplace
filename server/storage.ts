@@ -39,11 +39,12 @@ export interface IStorage {
 
   // Conversation operations
   getConversation(id: string): Promise<Conversation | undefined>;
-  getUserConversations(userId: string): Promise<Conversation[]>;
+  getUserConversations(userId: string): Promise<any[]>;
   createConversation(
     listingId: string,
     participants: string[],
   ): Promise<Conversation>;
+  isConversationParticipant(conversationId: string, userId: string): Promise<boolean>;
 
   // Message operations
   getConversationMessages(conversationId: string): Promise<Message[]>;
@@ -150,7 +151,21 @@ export class DatabaseStorage implements IStorage {
     return conversation;
   }
 
-  async getUserConversations(userId: string): Promise<Conversation[]> {
+  async isConversationParticipant(conversationId: string, userId: string): Promise<boolean> {
+    const [participant] = await db
+      .select()
+      .from(conversationParticipants)
+      .where(
+        and(
+          eq(conversationParticipants.conversationId, conversationId),
+          eq(conversationParticipants.userId, userId)
+        )
+      )
+      .limit(1);
+    return !!participant;
+  }
+
+  async getUserConversations(userId: string): Promise<any[]> {
     const userParticipations = await db
       .select()
       .from(conversationParticipants)
@@ -168,7 +183,68 @@ export class DatabaseStorage implements IStorage {
       .where(inArray(conversations.id, conversationIds))
       .orderBy(desc(conversations.updatedAt));
 
-    return userConversations;
+    // Enrich conversations with participant and listing data
+    const enriched = await Promise.all(
+      userConversations.map(async (convo) => {
+        // Get all participants
+        const participants = await db
+          .select()
+          .from(conversationParticipants)
+          .where(eq(conversationParticipants.conversationId, convo.id));
+
+        // Find other participant
+        const otherParticipantId = participants.find(
+          (p) => p.userId !== userId
+        )?.userId;
+
+        let otherParticipant = { id: "unknown", name: "Unknown User", avatar: undefined };
+        if (otherParticipantId) {
+          const [user] = await db
+            .select()
+            .from(users)
+            .where(eq(users.id, otherParticipantId));
+          if (user) {
+            otherParticipant = {
+              id: user.id,
+              name: `${user.firstName || ""} ${user.lastName || ""}`.trim() || user.email || "Unknown",
+              avatar: user.profileImageUrl || undefined,
+            };
+          }
+        }
+
+        // Get listing details if available
+        let listingTitle, listingImage;
+        if (convo.listingId) {
+          const [listing] = await db
+            .select()
+            .from(listings)
+            .where(eq(listings.id, convo.listingId));
+          if (listing) {
+            listingTitle = listing.title;
+            listingImage = listing.images?.[0];
+          }
+        }
+
+        // Get last message
+        const [lastMsg] = await db
+          .select()
+          .from(messages)
+          .where(eq(messages.conversationId, convo.id))
+          .orderBy(desc(messages.createdAt))
+          .limit(1);
+
+        return {
+          ...convo,
+          otherParticipant,
+          listingTitle,
+          listingImage,
+          lastMessage: lastMsg?.content,
+          lastMessageAt: lastMsg?.createdAt,
+        };
+      })
+    );
+
+    return enriched;
   }
 
   async createConversation(
