@@ -99,7 +99,7 @@ export default function BlogCarousel() {
               onClick={() => console.log("Blog post clicked:", post.id)}
               data-testid={`card-blog-${post.id}`}
             >
-              <div className="aspect-video relative overflow-hidden bg-muted">
+              <div className="aspect-video relative overflow-hidden bg-muted rounded-md">
                 <img
                   src={post.image}
                   alt={post.title}

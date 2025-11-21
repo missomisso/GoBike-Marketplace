@@ -19,7 +19,7 @@ export default function CategoryCard({ name, image, hoverImage, slug }: Category
       onClick={() => console.log("Category clicked:", slug)}
       data-testid={`card-category-${slug}`}
     >
-      <div className="aspect-[4/3] relative overflow-hidden bg-muted">
+      <div className="aspect-[4/3] relative overflow-hidden bg-muted rounded-md">
         <img
           src={isHovered ? hoverImage : image}
           alt={name}

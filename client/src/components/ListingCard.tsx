@@ -38,7 +38,7 @@ export default function ListingCard({
       onClick={() => setLocation(`/listing/${id}`)}
       data-testid={`card-listing-${id}`}
     >
-      <div className="aspect-[4/3] relative overflow-hidden bg-muted">
+      <div className="aspect-[4/3] relative overflow-hidden bg-muted rounded-md">
         <img
           src={image}
           alt={title}
