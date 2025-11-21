@@ -166,9 +166,9 @@ export default function Home() {
           </div>
         )}
 
-        <section className="py-16 bg-[#ffffff] mt-[10px] mb-[10px] pl-[0px] pr-[0px]" style={{ backgroundColor: '#f7db01' }}>
+        <section className="py-16 bg-white dark:bg-white mt-[10px] mb-[10px] pl-[0px] pr-[0px]">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row items-center gap-8 bg-background rounded-lg overflow-hidden shadow-sm">
+            <div className="flex flex-col md:flex-row items-center gap-8 bg-white rounded-lg overflow-hidden shadow-sm">
               <div className="flex-1 aspect-video bg-muted flex items-center justify-center">
                 <img
                   src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&h=600&fit=crop"
