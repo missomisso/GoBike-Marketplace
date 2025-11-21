@@ -1,4 +1,3 @@
-import Header from "@/components/Header";
 import HeroCarousel from "@/components/HeroCarousel";
 import CategoryCard from "@/components/CategoryCard";
 import BikeCarousel from "@/components/BikeCarousel";
@@ -131,7 +130,6 @@ export default function Home() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
       <main className="flex-1">
         <HeroCarousel />
 

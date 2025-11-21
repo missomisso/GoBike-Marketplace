@@ -2,7 +2,6 @@ import { useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ObjectUploader from "@/components/ObjectUploader";
 import { Button } from "@/components/ui/button";
@@ -87,7 +86,6 @@ export default function CreateListing() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
       <main className="flex-1 bg-muted/30 py-12">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Card className="p-8">
