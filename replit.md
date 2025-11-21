@@ -208,6 +208,35 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes
 
+**November 21, 2025 - Sidebar Navigation Implementation**
+- Implemented collapsible sidebar navigation using Shadcn sidebar primitives
+- Sidebar includes:
+  - User account section with avatar, name, and email (displayed when authenticated)
+  - Navigation menu: Home, Messages, My Listings, Admin (admin-only)
+  - "Sell Your Bike" action button
+  - Unread notification badge on user account section
+- Updated App.tsx structure:
+  - Wrapped application with SidebarProvider for consistent sidebar state
+  - Responsive layout with hamburger toggle in header
+  - Proper routing integration with Wouter
+- Simplified Header component:
+  - Removed navigation buttons (now in sidebar)
+  - Added SidebarTrigger hamburger menu button
+  - Maintained logo and theme toggle
+- Backend authentication fixes:
+  - Added getUserByEmail method to storage interface and implementation
+  - Updated /api/auth/user endpoint to lookup users by email (not OIDC sub)
+  - Fixed user lookup to align with database schema (email as unique identifier)
+- Responsive design:
+  - Desktop: Sidebar stays expanded by default
+  - Mobile: Sidebar auto-collapses to save screen space
+  - Smooth collapse/expand animations
+- End-to-end tested with Playwright:
+  - Login flow with OIDC authentication
+  - Sidebar rendering with user information
+  - All navigation links function correctly
+  - Collapse/expand behavior works as expected
+
 **November 13, 2025 - Messaging System, Listing Details, My Listings & Admin Dashboard**
 - Implemented listing detail pages with full photo galleries and specifications
 - Built messaging system with conversation list and chat interface
