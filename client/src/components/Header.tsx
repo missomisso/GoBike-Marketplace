@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -21,6 +22,15 @@ export default function Header() {
           >
             BikeSwap
           </Link>
+        </div>
+
+        <div className="hidden md:flex flex-1 max-w-md">
+          <Input
+            type="search"
+            placeholder="Search for bikes..."
+            className="w-full"
+            data-testid="input-search"
+          />
         </div>
 
         {!isAuthenticated && !isLoading && (
