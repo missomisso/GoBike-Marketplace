@@ -162,7 +162,7 @@ export function AppSidebar() {
                 asChild
                 data-testid="sidebar-login"
               >
-                <a href="/api/auth/login">
+                <a href="/api/login">
                   <span>Sign In / Sign Up</span>
                 </a>
               </SidebarMenuButton>
