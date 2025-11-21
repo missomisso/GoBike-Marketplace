@@ -24,7 +24,7 @@ export default function Header() {
           </Link>
         </div>
 
-        <div className="hidden md:flex flex-1 max-w-md">
+        <div className="hidden md:flex flex-1 max-w-md justify-center">
           <Input
             type="search"
             placeholder="Search for bikes..."
