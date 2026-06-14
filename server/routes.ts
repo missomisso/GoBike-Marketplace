@@ -1,7 +1,7 @@
 import type { Express, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertListingSchema, insertMessageSchema } from "@shared/schema";
+import { insertListingSchema, insertMessageSchema, listings, users } from "@shared/schema";
 import { fromZodError } from "zod-validation-error";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
 import rateLimit from "express-rate-limit";
@@ -12,6 +12,8 @@ import multer from "multer";
 import { randomUUID } from "crypto";
 import { Readable } from "stream";
 import { fileTypeFromBuffer } from "file-type";
+import { db } from "./db";
+import { eq, and, desc } from "drizzle-orm";
 
 // OWASP Security: Rate limiting for API endpoints
 const apiLimiter = rateLimit({
@@ -65,12 +67,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/listings", async (req, res) => {
     try {
       const { category, status, userId } = req.query;
-      const listings = await storage.getListings({
-        category: category as string | undefined,
-        status: status as string | undefined,
-        userId: userId as string | undefined,
-      });
-      res.json(listings);
+
+      const conditions: any[] = [eq(listings.status, (status as string) || "active")];
+      if (category) conditions.push(eq(listings.category, category as string));
+      if (userId) conditions.push(eq(listings.userId, userId as string));
+
+      const results = await db
+        .select({
+          id: listings.id,
+          userId: listings.userId,
+          title: listings.title,
+          description: listings.description,
+          price: listings.price,
+          category: listings.category,
+          condition: listings.condition,
+          brand: listings.brand,
+          model: listings.model,
+          year: listings.year,
+          size: listings.size,
+          location: listings.location,
+          images: listings.images,
+          status: listings.status,
+          createdAt: listings.createdAt,
+          updatedAt: listings.updatedAt,
+          sellerFirstName: users.firstName,
+          sellerLastName: users.lastName,
+          sellerAvatar: users.profileImageUrl,
+        })
+        .from(listings)
+        .leftJoin(users, eq(listings.userId, users.id))
+        .where(and(...conditions))
+        .orderBy(desc(listings.createdAt));
+
+      res.json(results);
     } catch (error) {
       console.error("Error fetching listings:", error);
       res.status(500).json({ error: "Failed to fetch listings" });

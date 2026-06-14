@@ -117,15 +117,15 @@ export default function Home() {
     queryKey: ["/api/listings"],
   });
 
-  const transformedListings = listings?.map(listing => ({
+  const transformedListings = listings?.map((listing: any) => ({
     id: listing.id,
     title: listing.title,
     price: listing.price,
     condition: listing.condition,
-    size: listing.size || "N/A",
+    size: listing.size || undefined,
     image: listing.images?.[0] || "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?w=800&h=600&fit=crop",
-    sellerName: "Seller",
-    sellerAvatar: undefined,
+    sellerName: [listing.sellerFirstName, listing.sellerLastName].filter(Boolean).join(" ") || "Seller",
+    sellerAvatar: listing.sellerAvatar || undefined,
   })) || [];
 
   return (
