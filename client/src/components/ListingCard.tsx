@@ -34,7 +34,7 @@ export default function ListingCard({
 
   return (
     <Card
-      className="overflow-hidden hover-elevate active-elevate-2 cursor-pointer transition-all border-0 shadow-sm"
+      className="hover-elevate active-elevate-2 cursor-pointer transition-all border-0 shadow-sm"
       onClick={() => setLocation(`/listing/${id}`)}
       data-testid={`card-listing-${id}`}
     >

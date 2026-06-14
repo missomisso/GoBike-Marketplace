@@ -108,38 +108,32 @@ export default function Footer() {
 
         <div className="border-t pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-sm text-muted-foreground">
-            &copy; 2024 Bikeflip. All rights reserved.
+            &copy; 2026 BikeSwap. All rights reserved.
           </p>
           <div className="flex gap-4">
             <a
-              href="#"
+              href="https://facebook.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
-              onClick={(e) => {
-                e.preventDefault();
-                console.log("Facebook clicked");
-              }}
               data-testid="link-facebook"
             >
               <Facebook className="h-5 w-5" />
             </a>
             <a
-              href="#"
+              href="https://twitter.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
-              onClick={(e) => {
-                e.preventDefault();
-                console.log("Twitter clicked");
-              }}
               data-testid="link-twitter"
             >
               <Twitter className="h-5 w-5" />
             </a>
             <a
-              href="#"
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-muted-foreground hover:text-foreground transition-colors"
-              onClick={(e) => {
-                e.preventDefault();
-                console.log("Instagram clicked");
-              }}
               data-testid="link-instagram"
             >
               <Instagram className="h-5 w-5" />

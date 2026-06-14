@@ -164,10 +164,10 @@ export default function Home() {
           </div>
         )}
 
-        <section className="py-16 bg-white dark:bg-white mt-[10px] mb-[10px] pl-[0px] pr-[0px]">
+        <section className="py-16 bg-background">
           <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row items-center gap-8 rounded-lg overflow-hidden shadow-sm bg-[#fffdd6]">
-              <div className="flex-1 aspect-video bg-muted flex items-center justify-center rounded-md overflow-hidden">
+            <div className="flex flex-col md:flex-row items-center gap-0 rounded-lg overflow-hidden shadow-sm bg-muted/40">
+              <div className="flex-1 aspect-video bg-muted flex items-center justify-center overflow-hidden">
                 <img
                   src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=800&h=600&fit=crop"
                   alt="Sell your bike"
@@ -176,10 +176,10 @@ export default function Home() {
               </div>
               <div className="flex-1 p-8 space-y-4">
                 <h2 className="text-3xl font-bold" data-testid="text-sell-title">
-                  Don't you know where to sell your bike?
+                  Not sure where to sell your bike?
                 </h2>
                 <p className="text-xl text-muted-foreground" data-testid="text-sell-subtitle">
-                  Easy, on Bikeflip.
+                  List it on BikeSwap — reach thousands of buyers across Singapore in minutes.
                 </p>
                 <Button
                   size="lg"

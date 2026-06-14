@@ -1,11 +1,21 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Bell } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
 
 export default function Header() {
   const { isAuthenticated, isLoading } = useAuth();
+  const [, setLocation] = useLocation();
+
+  const { data: notifications } = useQuery<{ unreadCount: number }>({
+    queryKey: ["/api/notifications/unread-count"],
+    enabled: isAuthenticated,
+  });
+
+  const unreadCount = notifications?.unreadCount ?? 0;
 
   return (
     <header
@@ -33,7 +43,37 @@ export default function Header() {
           />
         </div>
 
-        {!isAuthenticated && !isLoading && (
+        {isLoading ? null : isAuthenticated ? (
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <Button
+              size="sm"
+              className="hidden sm:inline-flex"
+              onClick={() => setLocation("/create")}
+              data-testid="button-sell"
+            >
+              Sell your bike
+            </Button>
+            <div className="relative">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="text-foreground hover:text-foreground"
+                onClick={() => setLocation("/notifications")}
+                data-testid="button-notifications"
+              >
+                <Bell className="h-5 w-5" />
+              </Button>
+              {unreadCount > 0 && (
+                <span
+                  className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-bold bg-foreground text-background"
+                  data-testid="badge-notification-count"
+                >
+                  {unreadCount > 9 ? "9+" : unreadCount}
+                </span>
+              )}
+            </div>
+          </div>
+        ) : (
           <div className="flex items-center gap-2 flex-shrink-0">
             <Button
               variant="ghost"
