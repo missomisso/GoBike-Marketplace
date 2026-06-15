@@ -162,9 +162,9 @@ export default function CreateListing() {
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="mountain">Mountain Bike</SelectItem>
+                              <SelectItem value="mtb">Mountain Bike</SelectItem>
                               <SelectItem value="road">Road Bike</SelectItem>
-                              <SelectItem value="electric">Electric Bike</SelectItem>
+                              <SelectItem value="ebike">Electric Bike</SelectItem>
                               <SelectItem value="city">City Bike</SelectItem>
                               <SelectItem value="kids">Kids Bike</SelectItem>
                             </SelectContent>
@@ -190,7 +190,7 @@ export default function CreateListing() {
                             </FormControl>
                             <SelectContent>
                               <SelectItem value="new">New</SelectItem>
-                              <SelectItem value="excellent">Excellent</SelectItem>
+                              <SelectItem value="almost new">Almost new</SelectItem>
                               <SelectItem value="good">Good</SelectItem>
                               <SelectItem value="fair">Fair</SelectItem>
                             </SelectContent>

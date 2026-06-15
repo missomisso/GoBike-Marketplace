@@ -31,6 +31,7 @@ const CONDITIONS = [
   { label: "Almost new", value: "almost new" },
   { label: "Good", value: "good" },
   { label: "Fair", value: "fair" },
+  { label: "Excellent", value: "excellent" },
 ];
 
 const SORT_OPTIONS = [

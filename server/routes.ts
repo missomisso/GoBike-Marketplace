@@ -70,10 +70,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const conditions: any[] = [eq(listings.status, (status as string) || "active")];
       if (category) conditions.push(eq(listings.category, category as string));
-      if (condition) conditions.push(eq(listings.condition, condition as string));
+      if (condition) conditions.push(ilike(listings.condition, condition as string));
       if (userId) conditions.push(eq(listings.userId, userId as string));
-      if (minPrice) conditions.push(gte(listings.price, String(parseInt(minPrice as string, 10))));
-      if (maxPrice) conditions.push(lte(listings.price, String(parseInt(maxPrice as string, 10))));
+      if (minPrice) {
+        const min = parseInt(minPrice as string, 10);
+        if (!isNaN(min)) conditions.push(gte(listings.price, min));
+      }
+      if (maxPrice) {
+        const max = parseInt(maxPrice as string, 10);
+        if (!isNaN(max)) conditions.push(lte(listings.price, max));
+      }
       if (search) {
         const term = `%${search}%`;
         conditions.push(
