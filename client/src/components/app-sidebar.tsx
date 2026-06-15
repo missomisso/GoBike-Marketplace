@@ -62,33 +62,36 @@ export function AppSidebar() {
 
   return (
     <Sidebar>
+      <SidebarHeader className="px-4 py-4 border-b border-sidebar-border">
+        <p className="text-lg font-bold text-sidebar-foreground tracking-tight">BikeSwap</p>
+      </SidebarHeader>
+
       {isAuthenticated && user && (
-        <SidebarHeader className="p-4">
+        <div className="px-4 py-3 border-b border-sidebar-border">
           <div className="flex items-center gap-3">
-            <Avatar className="h-12 w-12" data-testid="avatar-sidebar-user">
+            <Avatar className="h-9 w-9" data-testid="avatar-sidebar-user">
               <AvatarImage src={user.profileImageUrl || undefined} alt={`${user.firstName} ${user.lastName}`} />
-              <AvatarFallback className="text-sm bg-muted text-muted-foreground">
+              <AvatarFallback className="text-xs bg-sidebar-accent text-sidebar-accent-foreground">
                 {userInitials}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1 min-w-0">
-              <p className="font-medium truncate" data-testid="text-sidebar-username">
+              <p className="text-sm font-medium text-sidebar-foreground truncate" data-testid="text-sidebar-username">
                 {user.firstName && user.lastName
                   ? `${user.firstName} ${user.lastName}`
                   : user.email}
               </p>
-              <p className="text-sm text-muted-foreground truncate" data-testid="text-sidebar-email">
+              <p className="text-xs text-sidebar-foreground/50 truncate" data-testid="text-sidebar-email">
                 {user.email}
               </p>
             </div>
           </div>
-          <Separator className="mt-4" />
-        </SidebarHeader>
+        </div>
       )}
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Navigation</SidebarGroupLabel>
+          <SidebarGroupLabel className="text-sidebar-foreground/40 text-xs uppercase tracking-wider px-4 pt-4 pb-1">Menu</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {menuItems

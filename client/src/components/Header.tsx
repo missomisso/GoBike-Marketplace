@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-import { Bell } from "lucide-react";
+import { Bell, Search } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
 
@@ -18,36 +18,36 @@ export default function Header() {
   const unreadCount = notifications?.unreadCount ?? 0;
 
   return (
-    <header
-      className="sticky top-0 z-50 border-b"
-      style={{ backgroundColor: "#f67f00" }}
-    >
+    <header className="sticky top-0 z-50 bg-background border-b border-border">
       <div className="flex items-center justify-between h-16 px-4 gap-4">
-        <div className="flex items-center gap-2">
-          <SidebarTrigger data-testid="button-sidebar-toggle" className="text-foreground hover:text-foreground" />
+        <div className="flex items-center gap-3">
+          <SidebarTrigger data-testid="button-sidebar-toggle" />
           <Link
             href="/"
-            className="text-xl sm:text-2xl font-bold text-foreground hover-elevate active-elevate-2 rounded-md px-2 py-1"
+            className="text-xl font-bold text-foreground hover-elevate active-elevate-2 rounded-md px-1"
             data-testid="link-home"
           >
             BikeSwap
           </Link>
         </div>
 
-        <div className="hidden md:flex flex-1 max-w-md justify-center">
-          <Input
-            type="search"
-            placeholder="Search for bikes..."
-            className="w-full"
-            data-testid="input-search"
-          />
+        <div className="hidden md:flex flex-1 max-w-lg justify-center">
+          <div className="relative w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+            <Input
+              type="search"
+              placeholder="Search bikes, brands, categories..."
+              className="w-full pl-9 bg-muted/60 border-transparent focus-visible:bg-background focus-visible:border-input"
+              data-testid="input-search"
+            />
+          </div>
         </div>
 
         {isLoading ? null : isAuthenticated ? (
           <div className="flex items-center gap-2 flex-shrink-0">
             <Button
               size="sm"
-              className="hidden sm:inline-flex"
+              className="hidden sm:inline-flex bg-accent text-accent-foreground"
               onClick={() => setLocation("/create")}
               data-testid="button-sell"
             >
@@ -57,7 +57,6 @@ export default function Header() {
               <Button
                 variant="ghost"
                 size="icon"
-                className="text-foreground hover:text-foreground"
                 onClick={() => setLocation("/notifications")}
                 data-testid="button-notifications"
               >
@@ -65,7 +64,7 @@ export default function Header() {
               </Button>
               {unreadCount > 0 && (
                 <span
-                  className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-bold bg-foreground text-background"
+                  className="absolute -top-1 -right-1 flex items-center justify-center w-4 h-4 rounded-full text-[10px] font-bold bg-accent text-accent-foreground"
                   data-testid="badge-notification-count"
                 >
                   {unreadCount > 9 ? "9+" : unreadCount}
@@ -78,7 +77,6 @@ export default function Header() {
             <Button
               variant="ghost"
               size="sm"
-              className="text-foreground hover:text-foreground hidden sm:inline-flex"
               onClick={() => (window.location.href = "/api/login")}
               data-testid="button-login"
             >
@@ -86,7 +84,6 @@ export default function Header() {
             </Button>
             <Button
               size="sm"
-              className="bg-foreground text-background hover:bg-foreground/90"
               onClick={() => (window.location.href = "/api/login")}
               data-testid="button-signup"
             >

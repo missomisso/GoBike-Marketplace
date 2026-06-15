@@ -1,7 +1,7 @@
-import { useRef } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import ListingCard from "./ListingCard";
+import { useLocation } from "wouter";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 interface Bike {
   id: string;
@@ -20,58 +20,29 @@ interface BikeCarouselProps {
 }
 
 export default function BikeCarousel({ title, bikes }: BikeCarouselProps) {
-  const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  const scroll = (direction: "left" | "right") => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = 350;
-      const newScrollPosition =
-        scrollContainerRef.current.scrollLeft +
-        (direction === "left" ? -scrollAmount : scrollAmount);
-      
-      scrollContainerRef.current.scrollTo({
-        left: newScrollPosition,
-        behavior: "smooth",
-      });
-    }
-  };
+  const [, setLocation] = useLocation();
 
   return (
     <section className="py-12 bg-background" data-testid="section-bike-carousel">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl sm:text-3xl font-bold" data-testid="text-carousel-title">
+        <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
+          <h2 className="text-2xl font-bold" data-testid="text-carousel-title">
             {title}
           </h2>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => scroll("left")}
-              data-testid="button-scroll-left"
-            >
-              <ChevronLeft className="h-5 w-5" />
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={() => scroll("right")}
-              data-testid="button-scroll-right"
-            >
-              <ChevronRight className="h-5 w-5" />
-            </Button>
-          </div>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-accent gap-1"
+            onClick={() => setLocation("/")}
+            data-testid="button-view-all"
+          >
+            View all <ArrowRight className="h-4 w-4" />
+          </Button>
         </div>
 
-        <div
-          ref={scrollContainerRef}
-          className="flex gap-6 overflow-x-auto scrollbar-hide scroll-smooth"
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-        >
-          {bikes.map((bike) => (
-            <div key={bike.id} className="flex-none w-[280px] sm:w-[320px]">
-              <ListingCard {...bike} />
-            </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+          {bikes.slice(0, 10).map((bike) => (
+            <ListingCard key={bike.id} {...bike} />
           ))}
         </div>
       </div>

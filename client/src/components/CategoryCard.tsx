@@ -1,5 +1,4 @@
-import { Card } from "@/components/ui/card";
-import { useState } from "react";
+import { useLocation } from "wouter";
 
 interface CategoryCardProps {
   name: string;
@@ -8,30 +7,44 @@ interface CategoryCardProps {
   slug: string;
 }
 
-export default function CategoryCard({ name, image, hoverImage, slug }: CategoryCardProps) {
-  const [isHovered, setIsHovered] = useState(false);
+export default function CategoryCard({ name, slug }: CategoryCardProps) {
+  const [, setLocation] = useLocation();
 
   return (
-    <Card
-      className="relative overflow-hidden cursor-pointer border-0 shadow-sm hover-elevate active-elevate-2 transition-all"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onClick={() => console.log("Category clicked:", slug)}
+    <button
+      className="group flex flex-col items-center gap-2 cursor-pointer hover-elevate active-elevate-2 p-3 rounded-md"
+      onClick={() => setLocation(`/?category=${slug}`)}
       data-testid={`card-category-${slug}`}
     >
-      <div className="aspect-[4/3] relative overflow-hidden bg-muted rounded-md">
-        <img
-          src={isHovered ? hoverImage : image}
-          alt={name}
-          className="w-full h-full object-cover transition-opacity duration-300"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-        <div className="absolute bottom-0 left-0 right-0 p-6">
-          <h3 className="text-white text-xl font-bold" data-testid={`text-category-${slug}`}>
-            {name}
-          </h3>
+      <div className="w-full aspect-square rounded-md overflow-hidden bg-muted relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary/5" />
+        <div className="w-full h-full flex items-center justify-center">
+          <CategoryIcon slug={slug} />
         </div>
       </div>
-    </Card>
+      <span
+        className="text-sm font-medium text-foreground group-hover:text-accent transition-colors"
+        data-testid={`text-category-${slug}`}
+      >
+        {name}
+      </span>
+    </button>
+  );
+}
+
+function CategoryIcon({ slug }: { slug: string }) {
+  const icons: Record<string, string> = {
+    mtb: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?w=200&h=200&fit=crop",
+    road: "https://images.unsplash.com/photo-1571333250630-f0230c320b6d?w=200&h=200&fit=crop",
+    ebike: "https://images.unsplash.com/photo-1591768575699-c82992c9a384?w=200&h=200&fit=crop",
+    city: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=200&h=200&fit=crop",
+    kids: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop",
+  };
+  return (
+    <img
+      src={icons[slug] || icons.mtb}
+      alt={slug}
+      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
+    />
   );
 }

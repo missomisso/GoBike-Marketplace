@@ -103,8 +103,8 @@ export default function ListingDetail() {
                   <MapPin className="w-4 h-4" />
                   <span data-testid="text-listing-location">{listing.location}</span>
                 </div>
-                <div className="text-4xl font-bold" style={{ color: "#f67f00" }} data-testid="text-listing-price">
-                  SGD ${listing.price.toLocaleString()}
+                <div className="text-4xl font-bold text-accent" data-testid="text-listing-price">
+                  S${listing.price.toLocaleString()}
                 </div>
               </div>
 
@@ -179,8 +179,7 @@ export default function ListingDetail() {
 
               <Button
                 size="lg"
-                className="w-full"
-                style={{ backgroundColor: "#f67f00" }}
+                className="w-full bg-accent text-accent-foreground"
                 onClick={handleContactSeller}
                 data-testid="button-contact-seller"
               >
