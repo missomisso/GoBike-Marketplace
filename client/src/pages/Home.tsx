@@ -71,6 +71,7 @@ export default function Home() {
               <Badge
                 variant="outline"
                 className="cursor-pointer flex-none px-4 py-2 text-sm font-medium rounded-full border-2 border-foreground text-foreground bg-foreground/5"
+                onClick={() => setLocation("/browse")}
                 data-testid="badge-category-all"
               >
                 All bikes
@@ -80,7 +81,7 @@ export default function Home() {
                   key={cat.slug}
                   variant="outline"
                   className="cursor-pointer flex-none px-4 py-2 text-sm font-medium rounded-full border border-border text-foreground hover-elevate"
-                  onClick={() => setLocation(`/?category=${cat.slug}`)}
+                  onClick={() => setLocation(`/browse?category=${cat.slug}`)}
                   data-testid={`badge-category-pill-${cat.slug}`}
                 >
                   {cat.name}

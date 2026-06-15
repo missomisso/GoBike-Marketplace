@@ -7,6 +7,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import Header from "@/components/Header";
 import Home from "@/pages/Home";
+import Browse from "@/pages/Browse";
 import CreateListing from "@/pages/CreateListing";
 import ListingDetail from "@/pages/ListingDetail";
 import Messages from "@/pages/Messages";
@@ -18,6 +19,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/browse" component={Browse} />
       <Route path="/create" component={CreateListing} />
       <Route path="/listing/:id" component={ListingDetail} />
       <Route path="/messages" component={Messages} />

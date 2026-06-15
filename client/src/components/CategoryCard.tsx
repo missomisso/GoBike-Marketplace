@@ -13,7 +13,7 @@ export default function CategoryCard({ name, slug }: CategoryCardProps) {
   return (
     <button
       className="group flex flex-col items-center gap-2 cursor-pointer hover-elevate active-elevate-2 p-3 rounded-md"
-      onClick={() => setLocation(`/?category=${slug}`)}
+      onClick={() => setLocation(`/browse?category=${slug}`)}
       data-testid={`card-category-${slug}`}
     >
       <div className="w-full aspect-square rounded-md overflow-hidden bg-muted relative">

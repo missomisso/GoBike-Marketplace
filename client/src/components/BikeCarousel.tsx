@@ -33,7 +33,7 @@ export default function BikeCarousel({ title, bikes }: BikeCarouselProps) {
             variant="ghost"
             size="sm"
             className="text-accent gap-1"
-            onClick={() => setLocation("/")}
+            onClick={() => setLocation("/browse")}
             data-testid="button-view-all"
           >
             View all <ArrowRight className="h-4 w-4" />

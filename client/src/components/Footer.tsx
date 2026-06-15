@@ -19,7 +19,7 @@ export default function Footer() {
               {["MTB", "Road", "eBike", "City", "Kids"].map((cat) => (
                 <li key={cat}>
                   <Link
-                    href={`/?category=${cat.toLowerCase()}`}
+                    href={`/browse?category=${cat.toLowerCase()}`}
                     className="text-white/60 hover:text-white transition-colors"
                     data-testid={`link-${cat.toLowerCase()}`}
                   >

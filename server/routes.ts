@@ -13,7 +13,7 @@ import { randomUUID } from "crypto";
 import { Readable } from "stream";
 import { fileTypeFromBuffer } from "file-type";
 import { db } from "./db";
-import { eq, and, desc } from "drizzle-orm";
+import { eq, and, desc, gte, lte, or, ilike } from "drizzle-orm";
 
 // OWASP Security: Rate limiting for API endpoints
 const apiLimiter = rateLimit({
@@ -66,11 +66,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Listings routes
   app.get("/api/listings", async (req, res) => {
     try {
-      const { category, status, userId } = req.query;
+      const { category, condition, status, userId, minPrice, maxPrice, search } = req.query;
 
       const conditions: any[] = [eq(listings.status, (status as string) || "active")];
       if (category) conditions.push(eq(listings.category, category as string));
+      if (condition) conditions.push(eq(listings.condition, condition as string));
       if (userId) conditions.push(eq(listings.userId, userId as string));
+      if (minPrice) conditions.push(gte(listings.price, String(parseInt(minPrice as string, 10))));
+      if (maxPrice) conditions.push(lte(listings.price, String(parseInt(maxPrice as string, 10))));
+      if (search) {
+        const term = `%${search}%`;
+        conditions.push(
+          or(
+            ilike(listings.title, term),
+            ilike(listings.brand, term),
+            ilike(listings.model, term),
+          )
+        );
+      }
 
       const results = await db
         .select({
