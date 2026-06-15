@@ -46,6 +46,7 @@ function buildApiUrl(params: {
   minPrice: string;
   maxPrice: string;
   search: string;
+  userId: string;
 }) {
   const p = new URLSearchParams();
   if (params.category) p.set("category", params.category);
@@ -53,6 +54,7 @@ function buildApiUrl(params: {
   if (params.minPrice) p.set("minPrice", params.minPrice);
   if (params.maxPrice) p.set("maxPrice", params.maxPrice);
   if (params.search) p.set("search", params.search);
+  if (params.userId) p.set("userId", params.userId);
   const qs = p.toString();
   return qs ? `/api/listings?${qs}` : "/api/listings";
 }
@@ -67,6 +69,7 @@ export default function Browse() {
   const minPrice = urlParams.get("minPrice") || "";
   const maxPrice = urlParams.get("maxPrice") || "";
   const search = urlParams.get("search") || "";
+  const userId = urlParams.get("userId") || "";
 
   const [localMin, setLocalMin] = useState(minPrice);
   const [localMax, setLocalMax] = useState(maxPrice);
@@ -83,7 +86,7 @@ export default function Browse() {
     setLocation(qs ? `/browse?${qs}` : "/browse", { replace: true });
   }
 
-  const apiUrl = buildApiUrl({ category, condition, minPrice, maxPrice, search });
+  const apiUrl = buildApiUrl({ category, condition, minPrice, maxPrice, search, userId });
 
   const { data: listings, isLoading } = useQuery<any[]>({
     queryKey: [apiUrl],
@@ -111,7 +114,7 @@ export default function Browse() {
     sellerAvatar: l.sellerAvatar || undefined,
   }));
 
-  const activeFilterCount = [category, condition, minPrice, maxPrice, search].filter(Boolean).length;
+  const activeFilterCount = [category, condition, minPrice, maxPrice, search, userId].filter(Boolean).length;
 
   function clearAll() {
     setLocalMin("");

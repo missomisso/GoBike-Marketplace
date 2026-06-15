@@ -15,7 +15,6 @@ type ListingWithSeller = Listing & {
   sellerFirstName?: string | null;
   sellerLastName?: string | null;
   sellerAvatar?: string | null;
-  sellerEmail?: string | null;
 };
 
 export default function ListingDetail() {
@@ -30,9 +29,7 @@ export default function ListingDetail() {
 
   const sellerName =
     listing
-      ? [listing.sellerFirstName, listing.sellerLastName].filter(Boolean).join(" ") ||
-        listing.sellerEmail?.split("@")[0] ||
-        "Seller"
+      ? [listing.sellerFirstName, listing.sellerLastName].filter(Boolean).join(" ") || "Seller"
       : "Seller";
 
   const sellerInitials = sellerName

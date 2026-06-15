@@ -148,7 +148,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
           sellerFirstName: users.firstName,
           sellerLastName: users.lastName,
           sellerAvatar: users.profileImageUrl,
-          sellerEmail: users.email,
         })
         .from(listings)
         .leftJoin(users, eq(listings.userId, users.id))
