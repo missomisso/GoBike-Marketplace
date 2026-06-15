@@ -111,7 +111,7 @@ export default function Home() {
         {isLoading ? (
           <section className="py-12 bg-background">
             <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                 {Array.from({ length: 10 }).map((_, i) => (
                   <div key={i} className="rounded-md border border-border bg-card animate-pulse">
                     <div className="aspect-[4/3] bg-muted rounded-t-md" />

@@ -127,11 +127,38 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.get("/api/listings/:id", async (req, res) => {
     try {
-      const listing = await storage.getListing(req.params.id);
-      if (!listing) {
+      const results = await db
+        .select({
+          id: listings.id,
+          userId: listings.userId,
+          title: listings.title,
+          description: listings.description,
+          price: listings.price,
+          category: listings.category,
+          condition: listings.condition,
+          brand: listings.brand,
+          model: listings.model,
+          year: listings.year,
+          size: listings.size,
+          location: listings.location,
+          images: listings.images,
+          status: listings.status,
+          createdAt: listings.createdAt,
+          updatedAt: listings.updatedAt,
+          sellerFirstName: users.firstName,
+          sellerLastName: users.lastName,
+          sellerAvatar: users.profileImageUrl,
+          sellerEmail: users.email,
+        })
+        .from(listings)
+        .leftJoin(users, eq(listings.userId, users.id))
+        .where(eq(listings.id, req.params.id))
+        .limit(1);
+
+      if (!results.length) {
         return res.status(404).json({ error: "Listing not found" });
       }
-      res.json(listing);
+      res.json(results[0]);
     } catch (error) {
       console.error("Error fetching listing:", error);
       res.status(500).json({ error: "Failed to fetch listing" });
