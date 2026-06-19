@@ -147,7 +147,25 @@ export default function ListingDetail() {
               <div className="grid grid-cols-2 gap-x-6 gap-y-4">
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Condition</p>
-                  <Badge variant="secondary" data-testid="badge-condition">{listing.condition}</Badge>
+                  <span
+                    className={`inline-flex items-center gap-1.5 text-sm font-medium ${
+                      listing.condition.toLowerCase() === "new" || listing.condition.toLowerCase() === "almost new"
+                        ? "text-green-700 dark:text-green-400"
+                        : listing.condition.toLowerCase() === "good"
+                        ? "text-amber-700 dark:text-amber-400"
+                        : "text-slate-600 dark:text-slate-400"
+                    }`}
+                    data-testid="badge-condition"
+                  >
+                    <span className={`w-2 h-2 rounded-full flex-none ${
+                      listing.condition.toLowerCase() === "new" || listing.condition.toLowerCase() === "almost new"
+                        ? "bg-green-500"
+                        : listing.condition.toLowerCase() === "good"
+                        ? "bg-amber-400"
+                        : "bg-slate-400"
+                    }`} />
+                    {listing.condition}
+                  </span>
                 </div>
 
                 {listing.category && (
