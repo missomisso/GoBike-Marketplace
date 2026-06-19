@@ -41,14 +41,6 @@ export default function HeroCarousel() {
           <div className="flex gap-3 flex-wrap">
             <Button
               size="lg"
-              className="bg-accent text-accent-foreground font-semibold px-6"
-              onClick={() => setLocation("/browse")}
-              data-testid="button-hero-browse"
-            >
-              Browse bikes
-            </Button>
-            <Button
-              size="lg"
               variant="outline"
               className="bg-white/10 backdrop-blur-sm border-white/30 text-white px-6"
               onClick={() => setLocation("/create")}
