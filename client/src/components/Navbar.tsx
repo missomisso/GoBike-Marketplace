@@ -32,12 +32,16 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 bg-background border-b border-border" data-testid="navbar">
+    <header
+      className="sticky top-0 z-50 border-b border-white/10"
+      style={{ backgroundColor: "#0F172A" }}
+      data-testid="navbar"
+    >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center h-16 gap-4">
           <Link
             href="/"
-            className="text-xl font-bold text-foreground flex-none"
+            className="text-xl font-bold text-white flex-none tracking-tight"
             data-testid="link-home"
           >
             BikeSwap
@@ -47,6 +51,7 @@ export default function Navbar() {
             <Button
               variant="ghost"
               size="sm"
+              className="text-white/70 hover:text-white hover:bg-white/10"
               onClick={() => setLocation("/browse")}
               data-testid="link-browse"
             >
@@ -56,11 +61,11 @@ export default function Navbar() {
 
           <div className="hidden md:flex flex-1 max-w-sm">
             <div className="relative w-full">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40 pointer-events-none" />
               <Input
                 type="search"
                 placeholder="Search bikes, brands..."
-                className="w-full pl-9 bg-muted/60 border-transparent focus-visible:bg-background focus-visible:border-input"
+                className="w-full pl-9 bg-white/10 border-white/15 text-white placeholder:text-white/40 focus-visible:bg-white/15 focus-visible:border-white/30 focus-visible:ring-0"
                 data-testid="input-header-search"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
@@ -76,7 +81,7 @@ export default function Navbar() {
               <>
                 <Button
                   size="sm"
-                  className="hidden sm:inline-flex bg-accent text-accent-foreground"
+                  className="hidden sm:inline-flex bg-accent text-accent-foreground font-semibold"
                   onClick={() => setLocation("/create")}
                   data-testid="button-sell"
                 >
@@ -85,12 +90,12 @@ export default function Navbar() {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <button
-                      className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="rounded-full outline-none focus-visible:ring-2 focus-visible:ring-accent"
                       data-testid="button-user-menu"
                     >
-                      <Avatar className="h-9 w-9">
+                      <Avatar className="h-9 w-9 ring-2 ring-white/20">
                         <AvatarImage src={user?.profileImageUrl || undefined} />
-                        <AvatarFallback className="text-xs bg-accent text-accent-foreground">
+                        <AvatarFallback className="text-xs bg-accent text-accent-foreground font-semibold">
                           {userInitials}
                         </AvatarFallback>
                       </Avatar>
@@ -135,6 +140,7 @@ export default function Navbar() {
                 <Button
                   variant="ghost"
                   size="sm"
+                  className="text-white/80 hover:text-white hover:bg-white/10"
                   onClick={() => (window.location.href = "/api/login")}
                   data-testid="button-login"
                 >
@@ -142,6 +148,7 @@ export default function Navbar() {
                 </Button>
                 <Button
                   size="sm"
+                  className="bg-accent text-accent-foreground font-semibold"
                   onClick={() => (window.location.href = "/api/login")}
                   data-testid="button-signup"
                 >
@@ -153,7 +160,7 @@ export default function Navbar() {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="md:hidden text-white/80 hover:text-white hover:bg-white/10"
               onClick={() => setMobileOpen(!mobileOpen)}
               data-testid="button-mobile-menu"
             >
@@ -163,13 +170,16 @@ export default function Navbar() {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden py-3 border-t border-border space-y-1" data-testid="mobile-menu">
+          <div
+            className="md:hidden py-3 border-t border-white/10 space-y-1"
+            data-testid="mobile-menu"
+          >
             <div className="relative px-1 pb-2">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40 pointer-events-none" />
               <Input
                 type="search"
                 placeholder="Search bikes..."
-                className="w-full pl-9"
+                className="w-full pl-9 bg-white/10 border-white/15 text-white placeholder:text-white/40 focus-visible:ring-0"
                 data-testid="input-mobile-search"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
@@ -180,7 +190,7 @@ export default function Navbar() {
             </div>
             <Button
               variant="ghost"
-              className="w-full justify-start"
+              className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
               onClick={() => { setLocation("/browse"); setMobileOpen(false); }}
               data-testid="mobile-link-browse"
             >
@@ -190,7 +200,7 @@ export default function Navbar() {
               <>
                 <Button
                   variant="ghost"
-                  className="w-full justify-start"
+                  className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
                   onClick={() => { setLocation("/create"); setMobileOpen(false); }}
                   data-testid="mobile-link-sell"
                 >
@@ -198,7 +208,7 @@ export default function Navbar() {
                 </Button>
                 <Button
                   variant="ghost"
-                  className="w-full justify-start"
+                  className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
                   onClick={() => { setLocation("/my-listings"); setMobileOpen(false); }}
                   data-testid="mobile-link-my-listings"
                 >
@@ -206,7 +216,7 @@ export default function Navbar() {
                 </Button>
                 <Button
                   variant="ghost"
-                  className="w-full justify-start"
+                  className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
                   onClick={() => { setLocation("/messages"); setMobileOpen(false); }}
                   data-testid="mobile-link-messages"
                 >
@@ -215,7 +225,7 @@ export default function Navbar() {
                 {isAdmin && (
                   <Button
                     variant="ghost"
-                    className="w-full justify-start"
+                    className="w-full justify-start text-white/80 hover:text-white hover:bg-white/10"
                     onClick={() => { setLocation("/admin"); setMobileOpen(false); }}
                     data-testid="mobile-link-admin"
                   >
@@ -224,7 +234,7 @@ export default function Navbar() {
                 )}
                 <Button
                   variant="ghost"
-                  className="w-full justify-start text-muted-foreground"
+                  className="w-full justify-start text-white/50 hover:text-white/80 hover:bg-white/10"
                   onClick={() => (window.location.href = "/api/logout")}
                   data-testid="mobile-link-signout"
                 >
@@ -233,7 +243,7 @@ export default function Navbar() {
               </>
             ) : (
               <Button
-                className="w-full mt-1 bg-accent text-accent-foreground"
+                className="w-full mt-1 bg-accent text-accent-foreground font-semibold"
                 onClick={() => (window.location.href = "/api/login")}
                 data-testid="mobile-link-login"
               >

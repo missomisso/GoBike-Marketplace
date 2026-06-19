@@ -1,4 +1,3 @@
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useLocation } from "wouter";
 
@@ -11,6 +10,17 @@ interface ListingCardProps {
   image: string;
   sellerName: string;
   sellerAvatar?: string;
+}
+
+function conditionStyle(condition: string): { dot: string; text: string } {
+  const c = condition.toLowerCase();
+  if (c === "new" || c === "almost new") {
+    return { dot: "bg-green-500", text: "text-green-700 dark:text-green-400" };
+  }
+  if (c === "good") {
+    return { dot: "bg-amber-400", text: "text-amber-700 dark:text-amber-400" };
+  }
+  return { dot: "bg-slate-400", text: "text-slate-600 dark:text-slate-400" };
 }
 
 export default function ListingCard({
@@ -32,9 +42,11 @@ export default function ListingCard({
     .toUpperCase()
     .slice(0, 2) || "?";
 
+  const cStyle = conditionStyle(condition);
+
   return (
     <div
-      className="group cursor-pointer hover-elevate active-elevate-2 rounded-md border border-border bg-card overflow-visible"
+      className="group cursor-pointer rounded-md border border-border bg-card overflow-visible transition-shadow duration-200 hover:shadow-md"
       onClick={() => setLocation(`/listing/${id}`)}
       data-testid={`card-listing-${id}`}
     >
@@ -45,23 +57,24 @@ export default function ListingCard({
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
           data-testid={`img-listing-${id}`}
         />
-        <div className="absolute top-2 left-2">
-          <Badge
-            variant="secondary"
-            className="text-[11px] font-medium bg-background/90 text-foreground border-0 shadow-sm"
-            data-testid={`badge-condition-${id}`}
-          >
-            {condition}
-          </Badge>
-        </div>
       </div>
 
       <div className="p-3 space-y-1.5">
-        {size && (
-          <p className="text-xs text-muted-foreground" data-testid={`text-meta-${id}`}>
-            Size {size}
-          </p>
-        )}
+        {/* Condition + size row */}
+        <div className="flex items-center gap-1.5">
+          <span className={`inline-flex items-center gap-1 text-[11px] font-medium ${cStyle.text}`} data-testid={`badge-condition-${id}`}>
+            <span className={`w-1.5 h-1.5 rounded-full flex-none ${cStyle.dot}`} />
+            {condition}
+          </span>
+          {size && (
+            <>
+              <span className="text-border">·</span>
+              <span className="text-[11px] text-muted-foreground" data-testid={`text-meta-${id}`}>
+                Size {size}
+              </span>
+            </>
+          )}
+        </div>
 
         <h3
           className="font-medium text-sm leading-snug line-clamp-2 text-foreground"
@@ -71,14 +84,14 @@ export default function ListingCard({
         </h3>
 
         <p
-          className="text-base font-bold text-accent"
+          className="text-lg font-bold text-accent"
           data-testid={`text-price-${id}`}
         >
           S${price.toLocaleString()}
         </p>
 
-        <div className="flex items-center gap-2 pt-1 border-t border-border">
-          <Avatar className="h-5 w-5" data-testid={`avatar-seller-${id}`}>
+        <div className="flex items-center gap-2 pt-1.5 border-t border-border">
+          <Avatar className="h-5 w-5 flex-none" data-testid={`avatar-seller-${id}`}>
             <AvatarImage src={sellerAvatar} alt={sellerName} />
             <AvatarFallback className="text-[10px] bg-muted">{sellerInitials}</AvatarFallback>
           </Avatar>
