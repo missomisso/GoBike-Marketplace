@@ -43,3 +43,7 @@ integrations = ["javascript_mem_db:1.0.0", "javascript_database:1.0.0", "javascr
 
 [objectStorage]
 defaultBucketID = "replit-objstore-fd5454e7-9ee1-4cde-9eac-ae944eac0dc3"
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
