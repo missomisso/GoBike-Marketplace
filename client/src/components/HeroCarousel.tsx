@@ -1,9 +1,4 @@
-import { useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
-
 export default function HeroCarousel() {
-  const [, setLocation] = useLocation();
-
   return (
     <div
       className="relative w-full h-[420px] sm:h-[520px] lg:h-[620px] overflow-hidden bg-foreground"
@@ -37,18 +32,6 @@ export default function HeroCarousel() {
           >
             Thousands of quality bikes from verified sellers. Safe, easy, and community-driven.
           </p>
-
-          <div className="flex gap-3 flex-wrap">
-            <Button
-              size="lg"
-              variant="outline"
-              className="bg-white/10 backdrop-blur-sm border-white/30 text-white px-6"
-              onClick={() => setLocation("/create")}
-              data-testid="button-hero-sell"
-            >
-              Sell your bike
-            </Button>
-          </div>
 
           <p className="text-sm text-white/50" data-testid="text-hero-stats">
             10,000+ bikes listed &nbsp;·&nbsp; Free to list &nbsp;·&nbsp; Singapore's #1 bike marketplace
