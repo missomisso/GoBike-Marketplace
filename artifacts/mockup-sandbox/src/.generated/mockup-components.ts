@@ -2,6 +2,7 @@
 type ModuleMap = Record<string, () => Promise<Record<string, unknown>>>;
 export const modules: ModuleMap = {
   "./components/mockups/mobile-layouts/BottomNavApp.tsx": () => import("../components/mockups/mobile-layouts/BottomNavApp.tsx"),
+  "./components/mockups/mobile-layouts/CombinedLayout.tsx": () => import("../components/mockups/mobile-layouts/CombinedLayout.tsx"),
   "./components/mockups/mobile-layouts/FullWidthFeed.tsx": () => import("../components/mockups/mobile-layouts/FullWidthFeed.tsx"),
   "./components/mockups/mobile-layouts/SearchFirst.tsx": () => import("../components/mockups/mobile-layouts/SearchFirst.tsx")
 };
