@@ -52,9 +52,13 @@
 
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 180 3% 96%;
+  --secondary: 180 60% 90%;
 
-  --secondary-foreground: 229 13% 22%;
+  --secondary-foreground: 181 79% 28%;
+
+  --teal: 180 74% 35%;
+
+  --teal-foreground: 0 0% 100%;
 
   --muted: 180 3% 96%;
 
@@ -160,9 +164,13 @@
 
   --primary-foreground: 0 0% 100%;
 
-  --secondary: 229 13% 22%;
+  --secondary: 180 45% 18%;
 
-  --secondary-foreground: 210 40% 95%;
+  --secondary-foreground: 180 35% 70%;
+
+  --teal: 180 74% 35%;
+
+  --teal-foreground: 0 0% 100%;
 
   --muted: 229 13% 22%;
 
