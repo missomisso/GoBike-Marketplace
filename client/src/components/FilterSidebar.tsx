@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { useState } from "react";
+import { BikeIcon } from "@/components/BikeIcon";
 
 export default function FilterSidebar() {
   const [priceRange, setPriceRange] = useState([0, 5000]);
@@ -17,11 +18,11 @@ export default function FilterSidebar() {
   const [selectedConditions, setSelectedConditions] = useState<string[]>([]);
 
   const categories = [
-    { id: "mountain", label: "Mountain Bikes" },
-    { id: "road", label: "Road Bikes" },
-    { id: "electric", label: "Electric Bikes" },
-    { id: "hybrid", label: "Hybrid Bikes" },
-    { id: "kids", label: "Kids Bikes" },
+    { id: "mountain", label: "Mountain Bikes", icon: "mountain-bike" },
+    { id: "road", label: "Road Bikes", icon: "road-bike" },
+    { id: "electric", label: "Electric Bikes", icon: "e-bike" },
+    { id: "hybrid", label: "Hybrid Bikes", icon: "city-commuter" },
+    { id: "kids", label: "Kids Bikes", icon: "kids-bike" },
   ];
 
   const conditions = [
@@ -115,8 +116,9 @@ export default function FilterSidebar() {
                     />
                     <Label
                       htmlFor={category.id}
-                      className="text-sm cursor-pointer"
+                      className="flex items-center gap-1.5 text-sm cursor-pointer"
                     >
+                      <BikeIcon name={category.icon} className="w-4 h-4" />
                       {category.label}
                     </Label>
                   </div>
