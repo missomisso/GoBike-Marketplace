@@ -5,13 +5,14 @@ import { Badge } from "@/components/ui/badge";
 import { useQuery } from "@tanstack/react-query";
 import type { Listing } from "@shared/schema";
 import { useLocation } from "wouter";
+import { BikeIcon } from "@/components/BikeIcon";
 
 const categories = [
-  { name: "MTB", slug: "mtb" },
-  { name: "Road", slug: "road" },
-  { name: "eBike", slug: "ebike" },
-  { name: "City", slug: "city" },
-  { name: "Kids", slug: "kids" },
+  { name: "MTB", slug: "mtb", icon: "mountain-bike" },
+  { name: "Road", slug: "road", icon: "road-bike" },
+  { name: "eBike", slug: "ebike", icon: "e-bike" },
+  { name: "City", slug: "city", icon: "city-commuter" },
+  { name: "Kids", slug: "kids", icon: "kids-bike" },
 ];
 
 export default function Home() {
@@ -61,10 +62,11 @@ export default function Home() {
               <Badge
                 key={cat.slug}
                 variant="outline"
-                className="cursor-pointer flex-none px-4 py-2 text-sm font-medium rounded-full border border-border text-foreground hover-elevate"
+                className="cursor-pointer flex-none flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-full border border-border text-foreground hover-elevate"
                 onClick={() => setLocation(`/browse?category=${cat.slug}`)}
                 data-testid={`badge-category-pill-${cat.slug}`}
               >
+                <BikeIcon name={cat.icon} className="w-4 h-4" />
                 {cat.name}
               </Badge>
             ))}

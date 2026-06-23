@@ -1,5 +1,6 @@
 import React from 'react';
-import { Home, Search, PlusCircle, MessageSquare, User, Bell, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
+import { BikeIcon } from '../../BikeIcon';
 
 export function BottomNavApp() {
   const listings = [
@@ -49,7 +50,14 @@ export function BottomNavApp() {
     }
   ];
 
-  const categories = ["MTB", "Road", "eBike", "City", "Kids", "Gravel", "BMX"];
+  const categories = [
+    { label: "MTB", icon: "mountain-bike" },
+    { label: "Road", icon: "road-bike" },
+    { label: "eBike", icon: "e-bike" },
+    { label: "City", icon: "city-commuter" },
+    { label: "Kids", icon: "kids-bike" },
+    { label: "BMX", icon: "bmx" },
+  ];
 
   return (
     <div className="flex items-center justify-center w-full min-h-screen bg-neutral-100 p-8">
@@ -60,8 +68,8 @@ export function BottomNavApp() {
             <div className="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center font-bold text-white shadow-sm">B</div>
             <span className="font-bold text-xl tracking-tight">BikeSwap</span>
           </div>
-          <button className="relative p-2">
-            <Bell className="w-6 h-6 text-gray-300" />
+          <button className="relative p-2 text-gray-300">
+            <BikeIcon name="notifications" className="w-6 h-6" />
             <span className="absolute top-1.5 right-2 w-2.5 h-2.5 bg-green-500 border-2 border-[#0F172A] rounded-full"></span>
           </button>
         </div>
@@ -79,8 +87,9 @@ export function BottomNavApp() {
                 All Bikes
               </button>
               {categories.map((cat) => (
-                <button key={cat} className="px-4 py-1.5 bg-white text-gray-700 rounded-full text-sm font-medium whitespace-nowrap border border-gray-200 shadow-sm hover:bg-gray-50 transition-colors">
-                  {cat}
+                <button key={cat.label} className="flex items-center gap-1.5 px-3 py-1.5 bg-white text-gray-700 rounded-full text-sm font-medium whitespace-nowrap border border-gray-200 shadow-sm">
+                  <BikeIcon name={cat.icon} className="w-4 h-4" />
+                  {cat.label}
                 </button>
               ))}
             </div>
@@ -92,7 +101,7 @@ export function BottomNavApp() {
             
             <div className="grid grid-cols-2 gap-3">
               {listings.map((item) => (
-                <div key={item.id} className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col hover:shadow-md transition-shadow cursor-pointer">
+                <div key={item.id} className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100 flex flex-col cursor-pointer">
                   <div className="relative aspect-square">
                     <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                     <div className="absolute top-2 left-2 bg-white/95 backdrop-blur-sm px-2 py-0.5 rounded-md text-xs font-medium flex items-center gap-1.5 shadow-sm">
@@ -119,44 +128,37 @@ export function BottomNavApp() {
 
         {/* Bottom Nav */}
         <div className="bg-white border-t border-gray-200 flex justify-around items-center px-2 py-2 absolute bottom-0 left-0 right-0 z-20 pb-safe shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
-          <button className="flex flex-col items-center gap-1 min-w-[64px] text-green-600 p-2">
-            <Home className="w-6 h-6" />
+          <button className="flex flex-col items-center gap-1 min-w-[56px] text-green-600 p-2">
+            <BikeIcon name="home" className="w-6 h-6" />
             <span className="text-[10px] font-medium">Home</span>
           </button>
-          <button className="flex flex-col items-center gap-1 min-w-[64px] text-gray-400 hover:text-[#0F172A] transition-colors p-2">
-            <Search className="w-6 h-6" />
-            <span className="text-[10px] font-medium">Browse</span>
+          <button className="flex flex-col items-center gap-1 min-w-[56px] text-gray-400 p-2">
+            <BikeIcon name="search" className="w-6 h-6" />
+            <span className="text-[10px] font-medium">Search</span>
           </button>
-          <button className="flex flex-col items-center gap-1 min-w-[64px] text-gray-400 hover:text-[#0F172A] transition-colors -mt-6">
+          <button className="flex flex-col items-center gap-1 min-w-[56px] text-gray-400 -mt-6">
             <div className="bg-green-500 text-white rounded-full p-3 shadow-lg shadow-green-500/30 border-4 border-white">
-              <PlusCircle className="w-6 h-6" />
+              <BikeIcon name="list-your-bike" className="w-6 h-6" />
             </div>
             <span className="text-[10px] font-medium mt-0.5">Sell</span>
           </button>
-          <button className="flex flex-col items-center gap-1 min-w-[64px] text-gray-400 hover:text-[#0F172A] transition-colors p-2">
+          <button className="flex flex-col items-center gap-1 min-w-[56px] text-gray-400 p-2">
             <div className="relative">
-              <MessageSquare className="w-6 h-6" />
+              <BikeIcon name="messages" className="w-6 h-6" />
               <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">3</span>
             </div>
-            <span className="text-[10px] font-medium">Inbox</span>
+            <span className="text-[10px] font-medium">Messages</span>
           </button>
-          <button className="flex flex-col items-center gap-1 min-w-[64px] text-gray-400 hover:text-[#0F172A] transition-colors p-2">
-            <User className="w-6 h-6" />
+          <button className="flex flex-col items-center gap-1 min-w-[56px] text-gray-400 p-2">
+            <BikeIcon name="profile" className="w-6 h-6" />
             <span className="text-[10px] font-medium">Profile</span>
           </button>
         </div>
 
         <style dangerouslySetInnerHTML={{__html: `
-          .no-scrollbar::-webkit-scrollbar {
-            display: none;
-          }
-          .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-          }
-          .pb-safe {
-            padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 8px);
-          }
+          .no-scrollbar::-webkit-scrollbar { display: none; }
+          .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+          .pb-safe { padding-bottom: calc(env(safe-area-inset-bottom, 20px) + 8px); }
         `}} />
       </div>
     </div>

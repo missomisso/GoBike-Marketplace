@@ -1,4 +1,5 @@
 import { useLocation } from "wouter";
+import { BikeIcon } from "@/components/BikeIcon";
 
 interface CategoryCardProps {
   name: string;
@@ -6,6 +7,14 @@ interface CategoryCardProps {
   hoverImage: string;
   slug: string;
 }
+
+const slugToIcon: Record<string, string> = {
+  mtb: "mountain-bike",
+  road: "road-bike",
+  ebike: "e-bike",
+  city: "city-commuter",
+  kids: "kids-bike",
+};
 
 export default function CategoryCard({ name, slug }: CategoryCardProps) {
   const [, setLocation] = useLocation();
@@ -16,11 +25,12 @@ export default function CategoryCard({ name, slug }: CategoryCardProps) {
       onClick={() => setLocation(`/browse?category=${slug}`)}
       data-testid={`card-category-${slug}`}
     >
-      <div className="w-full aspect-square rounded-md overflow-hidden bg-muted relative">
+      <div className="w-full aspect-square rounded-md overflow-hidden bg-muted relative flex items-center justify-center">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-primary/5" />
-        <div className="w-full h-full flex items-center justify-center">
-          <CategoryIcon slug={slug} />
-        </div>
+        <BikeIcon
+          name={slugToIcon[slug] ?? "browse-bikes"}
+          className="w-12 h-12 relative z-10"
+        />
       </div>
       <span
         className="text-sm font-medium text-foreground group-hover:text-accent transition-colors"
@@ -29,22 +39,5 @@ export default function CategoryCard({ name, slug }: CategoryCardProps) {
         {name}
       </span>
     </button>
-  );
-}
-
-function CategoryIcon({ slug }: { slug: string }) {
-  const icons: Record<string, string> = {
-    mtb: "https://images.unsplash.com/photo-1544191696-102dbdaeeaa0?w=200&h=200&fit=crop",
-    road: "https://images.unsplash.com/photo-1571333250630-f0230c320b6d?w=200&h=200&fit=crop",
-    ebike: "https://images.unsplash.com/photo-1591768575699-c82992c9a384?w=200&h=200&fit=crop",
-    city: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=200&h=200&fit=crop",
-    kids: "https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=200&h=200&fit=crop",
-  };
-  return (
-    <img
-      src={icons[slug] || icons.mtb}
-      alt={slug}
-      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110"
-    />
   );
 }

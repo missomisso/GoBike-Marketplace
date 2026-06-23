@@ -1,6 +1,7 @@
 import React from 'react';
-import { Search, Heart, MapPin, SlidersHorizontal } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { BikeIcon } from '../../BikeIcon';
 
 const BIKES = [
   {
@@ -10,11 +11,7 @@ const BIKES = [
     condition: "Like New",
     conditionColor: "bg-green-500",
     image: "https://images.unsplash.com/photo-1571333250630-f0230c320b6d?w=600&h=400&fit=crop",
-    seller: {
-      name: "Alex Tan",
-      avatar: "AT",
-      location: "Tampines"
-    }
+    seller: { name: "Alex Tan", avatar: "AT", location: "Tampines" }
   },
   {
     id: 2,
@@ -23,11 +20,7 @@ const BIKES = [
     condition: "Good",
     conditionColor: "bg-blue-500",
     image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&h=400&fit=crop",
-    seller: {
-      name: "Sarah Lee",
-      avatar: "SL",
-      location: "Bukit Timah"
-    }
+    seller: { name: "Sarah Lee", avatar: "SL", location: "Bukit Timah" }
   },
   {
     id: 3,
@@ -36,11 +29,7 @@ const BIKES = [
     condition: "Excellent",
     conditionColor: "bg-green-400",
     image: "https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?w=600&h=400&fit=crop",
-    seller: {
-      name: "Jason Lim",
-      avatar: "JL",
-      location: "East Coast"
-    }
+    seller: { name: "Jason Lim", avatar: "JL", location: "East Coast" }
   },
   {
     id: 4,
@@ -49,15 +38,18 @@ const BIKES = [
     condition: "Fair",
     conditionColor: "bg-yellow-500",
     image: "https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=600&h=400&fit=crop",
-    seller: {
-      name: "Michelle Ng",
-      avatar: "MN",
-      location: "Jurong East"
-    }
+    seller: { name: "Michelle Ng", avatar: "MN", location: "Jurong East" }
   }
 ];
 
-const FILTERS = ["All", "Road", "Mountain", "City", "E-Bikes", "Foldable"];
+const FILTERS = [
+  { label: "All", icon: null },
+  { label: "Road", icon: "road-bike" },
+  { label: "Mountain", icon: "mountain-bike" },
+  { label: "City", icon: "city-commuter" },
+  { label: "E-Bikes", icon: "e-bike" },
+  { label: "Foldable", icon: "browse-bikes" },
+];
 
 export function FullWidthFeed() {
   return (
@@ -67,25 +59,26 @@ export function FullWidthFeed() {
         <div className="flex items-center justify-between px-4 py-3">
           <h1 className="text-xl font-bold tracking-tight text-gray-900">BikeSwap</h1>
           <div className="flex items-center gap-4 text-gray-600">
-            <Search className="w-6 h-6" />
+            <BikeIcon name="search" className="w-6 h-6" />
           </div>
         </div>
         
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 px-4 py-3 overflow-x-auto scrollbar-hide border-t border-gray-50" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+        <div className="flex items-center gap-2 px-4 py-3 overflow-x-auto border-t border-gray-50" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           <button className="flex-shrink-0 flex items-center justify-center p-2 rounded-full border border-gray-200 text-gray-700 bg-white">
-            <SlidersHorizontal className="w-4 h-4" />
+            <BikeIcon name="filter" className="w-4 h-4" />
           </button>
           {FILTERS.map((f, i) => (
-            <button 
-              key={f} 
-              className={`flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border ${
-                i === 0 
-                  ? 'bg-gray-900 text-white border-gray-900' 
+            <button
+              key={f.label}
+              className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium border ${
+                i === 0
+                  ? 'bg-gray-900 text-white border-gray-900'
                   : 'bg-white text-gray-700 border-gray-200'
               }`}
             >
-              {f}
+              {f.icon && <BikeIcon name={f.icon} className="w-4 h-4" />}
+              {f.label}
             </button>
           ))}
         </div>
@@ -97,11 +90,7 @@ export function FullWidthFeed() {
           <div key={bike.id} className="flex flex-col bg-white mb-3 border-y border-gray-200 first:border-t-0 shadow-sm">
             {/* Image (3:2 ratio) */}
             <div className="relative w-full aspect-[3/2] bg-gray-100">
-              <img 
-                src={bike.image} 
-                alt={bike.title} 
-                className="w-full h-full object-cover"
-              />
+              <img src={bike.image} alt={bike.title} className="w-full h-full object-cover" />
             </div>
             
             {/* Details */}
@@ -131,8 +120,8 @@ export function FullWidthFeed() {
                     </div>
                   </div>
                 </div>
-                <button className="p-2 -mr-2 text-gray-400 hover:text-red-500 active:scale-95 transition-transform">
-                  <Heart className="w-6 h-6" />
+                <button className="p-2 -mr-2 text-gray-400">
+                  <BikeIcon name="wishlist" className="w-6 h-6" />
                 </button>
               </div>
             </div>
