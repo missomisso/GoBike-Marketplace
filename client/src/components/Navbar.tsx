@@ -33,8 +33,7 @@ export default function Navbar() {
 
   return (
     <header
-      className="sticky top-0 z-50 border-b border-white/10"
-      style={{ backgroundColor: "#0F172A" }}
+      className="sticky top-0 z-50 border-b border-white/10 bg-sidebar"
       data-testid="navbar"
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
