@@ -106,10 +106,9 @@ export function CombinedLayout() {
           {categories.map((cat, i) => (
             <button
               key={i}
-              className="flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 bg-slate-800 text-white text-sm font-medium rounded-full snap-start border border-slate-700"
+              className="flex items-center justify-center p-3 bg-slate-800 text-white rounded-full snap-start border border-slate-700"
             >
-              <BikeIcon name={cat.icon} className="w-4 h-4" />
-              {cat.name}
+              <BikeIcon name={cat.icon} className="w-6 h-6" />
             </button>
           ))}
         </div>
@@ -153,31 +152,26 @@ export function CombinedLayout() {
       </div>
 
       {/* ── Fixed Bottom Nav (from BottomNavApp) ── */}
-      <div className="bg-white border-t border-slate-200 flex justify-around items-center px-2 py-2 absolute bottom-0 left-0 right-0 z-20 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
-        <button className="flex flex-col items-center gap-0.5 min-w-[56px] text-emerald-600 py-1">
-          <BikeIcon name="home" className="w-6 h-6" />
-          <span className="text-[10px] font-medium">Home</span>
+      <div className="bg-white border-t border-slate-200 flex justify-around items-center px-2 py-3 absolute bottom-0 left-0 right-0 z-20 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
+        <button className="flex items-center justify-center min-w-[56px] h-14 text-emerald-600">
+          <BikeIcon name="home" className="w-8 h-8" />
         </button>
-        <button className="flex flex-col items-center gap-0.5 min-w-[56px] text-slate-400 py-1">
-          <BikeIcon name="search" className="w-6 h-6" />
-          <span className="text-[10px] font-medium">Search</span>
+        <button className="flex items-center justify-center min-w-[56px] h-14 text-slate-400">
+          <BikeIcon name="search" className="w-8 h-8" />
         </button>
-        <button className="flex flex-col items-center gap-0.5 min-w-[56px] text-slate-400 -mt-5">
-          <div className="bg-emerald-500 text-white rounded-full p-3 shadow-lg shadow-emerald-500/30 border-4 border-white">
-            <BikeIcon name="list-your-bike" className="w-6 h-6" />
+        <button className="flex items-center justify-center min-w-[56px] h-14 text-slate-400">
+          <div className="bg-emerald-500 text-white rounded-full p-3.5 shadow-lg shadow-emerald-500/30 border-4 border-white -translate-y-5">
+            <BikeIcon name="list-your-bike" className="w-8 h-8" />
           </div>
-          <span className="text-[10px] font-medium mt-0.5">Sell</span>
         </button>
-        <button className="flex flex-col items-center gap-0.5 min-w-[56px] text-slate-400 py-1">
+        <button className="flex items-center justify-center min-w-[56px] h-14 text-slate-400">
           <div className="relative">
-            <BikeIcon name="messages" className="w-6 h-6" />
+            <BikeIcon name="messages" className="w-8 h-8" />
             <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] font-bold w-4 h-4 rounded-full flex items-center justify-center border-2 border-white">3</span>
           </div>
-          <span className="text-[10px] font-medium">Messages</span>
         </button>
-        <button className="flex flex-col items-center gap-0.5 min-w-[56px] text-slate-400 py-1">
-          <BikeIcon name="profile" className="w-6 h-6" />
-          <span className="text-[10px] font-medium">Profile</span>
+        <button className="flex items-center justify-center min-w-[56px] h-14 text-slate-400">
+          <BikeIcon name="profile" className="w-8 h-8" />
         </button>
       </div>
     </div>

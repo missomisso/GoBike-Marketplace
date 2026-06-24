@@ -90,9 +90,8 @@ export function SearchFirst() {
         {/* Category Chips */}
         <div className="flex overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] gap-3 pb-2 -mx-4 px-4 snap-x">
           {categories.map((cat, i) => (
-            <button key={i} className="flex items-center gap-1.5 whitespace-nowrap px-4 py-2 bg-slate-800 text-white text-sm font-medium rounded-full snap-start border border-slate-700">
-              <BikeIcon name={cat.icon} className="w-4 h-4" />
-              {cat.name}
+            <button key={i} className="flex items-center justify-center p-3 bg-slate-800 text-white rounded-full snap-start border border-slate-700">
+              <BikeIcon name={cat.icon} className="w-6 h-6" />
             </button>
           ))}
         </div>

@@ -71,14 +71,20 @@ export function FullWidthFeed() {
           {FILTERS.map((f, i) => (
             <button
               key={f.label}
-              className={`flex-shrink-0 flex items-center gap-1.5 px-4 py-1.5 rounded-full text-sm font-medium border ${
+              className={`flex-shrink-0 flex items-center justify-center rounded-full border ${
+                f.icon
+                  ? 'p-3'
+                  : 'px-4 py-1.5 text-sm font-medium'
+              } ${
                 i === 0
                   ? 'bg-gray-900 text-white border-gray-900'
                   : 'bg-white text-gray-700 border-gray-200'
               }`}
             >
-              {f.icon && <BikeIcon name={f.icon} className="w-4 h-4" />}
-              {f.label}
+              {f.icon
+                ? <BikeIcon name={f.icon} className="w-6 h-6" />
+                : f.label
+              }
             </button>
           ))}
         </div>
