@@ -74,16 +74,16 @@ export function SearchFirst() {
         {/* Search Bar */}
         <div className="relative w-full">
           <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-            <BikeIcon name="search" className="w-5 h-5 text-slate-400" />
+            <BikeIcon name="search" className="w-7 h-7 text-slate-400" />
           </div>
           <Input
             type="text"
             placeholder="Search bikes, brands..."
-            className="pl-10 pr-10 py-6 w-full bg-white border-0 shadow-sm rounded-xl text-base font-medium placeholder:text-slate-400"
+            className="pl-12 pr-14 py-6 w-full bg-white border-0 shadow-sm rounded-xl text-base font-medium placeholder:text-slate-400"
           />
           <div className="absolute inset-y-0 right-2 flex items-center">
-            <Button variant="ghost" size="icon" className="text-slate-400 rounded-lg">
-              <BikeIcon name="filter" className="w-4 h-4" />
+            <Button variant="ghost" size="icon" className="bg-[#d85e52] text-white rounded-lg hover:bg-[#d85e52]">
+              <BikeIcon name="filter" className="w-5 h-5" />
             </Button>
           </div>
         </div>
@@ -92,8 +92,8 @@ export function SearchFirst() {
         <div className="flex overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] gap-3 pb-2 -mx-4 px-4 snap-x">
           {categories.map((cat, i) => (
             <button key={i} className="flex flex-col items-center gap-1 snap-start shrink-0">
-              <div className="flex items-center justify-center p-2 bg-slate-800 text-white rounded-full border border-slate-700">
-                <BikeIcon name={cat.icon} className="w-8 h-8" />
+              <div className="flex items-center justify-center p-0.5 bg-slate-800 text-white rounded-full border border-slate-700">
+                <BikeIcon name={cat.icon} className="w-10 h-10" />
               </div>
               <span className="text-[10px] font-medium text-white/70 whitespace-nowrap">{cat.name}</span>
             </button>

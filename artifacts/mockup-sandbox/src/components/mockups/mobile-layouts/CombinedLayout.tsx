@@ -106,8 +106,8 @@ export function CombinedLayout() {
         <div className="flex overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] gap-3 pb-1 -mx-4 px-4 snap-x">
           {categories.map((cat, i) => (
             <button key={i} className="flex flex-col items-center gap-1 snap-start shrink-0">
-              <div className="flex items-center justify-center p-2 bg-slate-800 text-white rounded-full border border-slate-700">
-                <BikeIcon name={cat.icon} className="w-8 h-8" />
+              <div className="flex items-center justify-center p-0.5 bg-slate-800 text-white rounded-full border border-slate-700">
+                <BikeIcon name={cat.icon} className="w-10 h-10" />
               </div>
               <span className="text-[10px] font-medium text-white/70 whitespace-nowrap">{cat.name}</span>
             </button>
