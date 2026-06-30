@@ -58,7 +58,7 @@ export function SearchFirst() {
   return (
     <div className="w-full max-w-[390px] mx-auto bg-slate-50 min-h-[100dvh] relative overflow-hidden flex flex-col font-sans text-slate-900 shadow-xl sm:border sm:border-slate-200">
       {/* Hero Panel */}
-      <div className="bg-[#0F172A] pt-12 pb-6 px-4 flex flex-col gap-5 rounded-b-3xl">
+      <div className="bg-[#0F172A] pt-12 px-4 flex flex-col gap-5 rounded-b-3xl pb-[18px]">
         <div className="flex justify-between items-center text-white">
           <div className="font-bold text-2xl tracking-tight flex items-center gap-2 text-left">
             <div className="bg-emerald-500 p-1.5 rounded-lg rounded-tl-[10px] rounded-tr-[10px] rounded-br-[10px] rounded-bl-[10px] text-[32px] text-center font-black">
