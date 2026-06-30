@@ -82,8 +82,8 @@ export function SearchFirst() {
             className="pl-12 pr-14 py-6 w-full bg-white border-0 shadow-sm rounded-xl text-base font-medium placeholder:text-slate-400"
           />
           <div className="absolute inset-y-0 right-2 flex items-center">
-            <Button variant="ghost" size="icon" className="bg-[#d85e52] text-white rounded-lg hover:bg-[#d85e52]">
-              <BikeIcon name="filter" className="w-5 h-5" />
+            <Button variant="ghost" size="icon" className="text-slate-500 rounded-lg">
+              <BikeIcon name="filter" className="w-7 h-7" />
             </Button>
           </div>
         </div>
