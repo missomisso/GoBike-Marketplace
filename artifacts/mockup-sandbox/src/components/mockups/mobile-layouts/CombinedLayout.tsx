@@ -69,7 +69,6 @@ export function CombinedLayout() {
 
   return (
     <div className="w-full max-w-[390px] mx-auto bg-slate-50 min-h-[100dvh] relative overflow-hidden flex flex-col font-sans text-slate-900">
-
       {/* ── Hero Panel (from SearchFirst) ── */}
       <div className="bg-[#0F172A] pt-12 pb-6 px-4 flex flex-col gap-4 rounded-b-3xl z-10 shadow-md">
         {/* Logo + Location */}
@@ -114,7 +113,6 @@ export function CombinedLayout() {
           ))}
         </div>
       </div>
-
       {/* ── Scrollable Feed ── */}
       <div className="flex-1 overflow-y-auto pb-[80px] [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
         <div className="px-4 pt-4 pb-2">
@@ -151,10 +149,9 @@ export function CombinedLayout() {
           </div>
         </div>
       </div>
-
       {/* ── Fixed Bottom Nav (from BottomNavApp) ── */}
       <div className="bg-white border-t border-slate-200 flex justify-around items-end px-2 pb-2 absolute bottom-0 left-0 right-0 z-20 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
-        <button className="flex flex-col items-center gap-0.5 min-w-[56px] pt-2 text-[#d85e52]">
+        <button className="flex items-center gap-0.5 min-w-[56px] pt-2 text-[#d85e52] justify-between flex-col text-[28px]">
           <BikeIcon name="home" className="w-6 h-6" />
           <span className="text-[10px] font-medium">Home</span>
         </button>
