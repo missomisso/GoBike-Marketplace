@@ -87,8 +87,11 @@ export function BottomNavApp() {
                 All Bikes
               </button>
               {categories.map((cat) => (
-                <button key={cat.label} className="flex items-center justify-center p-3 bg-white text-gray-700 rounded-full border border-gray-200 shadow-sm">
-                  <BikeIcon name={cat.icon} className="w-6 h-6" />
+                <button key={cat.label} className="flex flex-col items-center gap-1 shrink-0">
+                  <div className="flex items-center justify-center p-2 bg-white text-gray-700 rounded-full border border-gray-200 shadow-sm">
+                    <BikeIcon name={cat.icon} className="w-8 h-8" />
+                  </div>
+                  <span className="text-[10px] font-medium text-gray-500 whitespace-nowrap">{cat.label}</span>
                 </button>
               ))}
             </div>
