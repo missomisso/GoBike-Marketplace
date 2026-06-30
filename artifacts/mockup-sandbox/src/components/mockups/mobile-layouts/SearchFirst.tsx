@@ -74,16 +74,16 @@ export function SearchFirst() {
         {/* Search Bar */}
         <div className="relative w-full">
           <div className="absolute inset-y-0 left-3 flex items-center pointer-events-none">
-            <BikeIcon name="search" className="w-7 h-7 text-slate-400" />
+            <BikeIcon name="search" className="w-9 h-9 text-slate-400" />
           </div>
           <Input
             type="text"
             placeholder="Search bikes, brands..."
-            className="pl-12 pr-14 py-6 w-full bg-white border-0 shadow-sm rounded-xl text-base font-medium placeholder:text-slate-400"
+            className="pl-14 pr-16 py-6 w-full bg-white border-0 shadow-sm rounded-xl text-base font-medium placeholder:text-slate-400"
           />
           <div className="absolute inset-y-0 right-2 flex items-center">
             <Button variant="ghost" size="icon" className="text-slate-500 rounded-lg">
-              <BikeIcon name="filter" className="w-7 h-7" />
+              <BikeIcon name="filter" className="w-9 h-9" />
             </Button>
           </div>
         </div>
