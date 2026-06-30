@@ -60,8 +60,8 @@ export function SearchFirst() {
       {/* Hero Panel */}
       <div className="bg-[#0F172A] pt-12 pb-6 px-4 flex flex-col gap-5 rounded-b-3xl">
         <div className="flex justify-between items-center text-white">
-          <div className="font-bold text-2xl tracking-tight flex items-center gap-2">
-            <div className="bg-emerald-500 p-1.5 rounded-lg">
+          <div className="font-bold text-2xl tracking-tight flex items-center gap-2 text-left">
+            <div className="bg-emerald-500 p-1.5 rounded-lg rounded-tl-[10px] rounded-tr-[10px] rounded-br-[10px] rounded-bl-[10px] text-[32px] text-center font-black">
               <BikeIcon name="browse-bikes" className="w-5 h-5" />
             </div>
             BikeSwap
@@ -100,7 +100,6 @@ export function SearchFirst() {
           ))}
         </div>
       </div>
-
       {/* Main Content */}
       <div className="flex-1 p-4 pb-24 flex flex-col gap-4">
         <div className="flex justify-between items-end">
@@ -131,7 +130,6 @@ export function SearchFirst() {
           ))}
         </div>
       </div>
-
       {/* Floating Action Button */}
       <button className="absolute bottom-6 right-6 w-14 h-14 bg-emerald-500 text-white rounded-full shadow-lg flex items-center justify-center z-10">
         <Plus className="w-6 h-6 stroke-[3]" />
