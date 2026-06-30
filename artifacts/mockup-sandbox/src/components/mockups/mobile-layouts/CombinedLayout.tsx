@@ -61,7 +61,8 @@ export function CombinedLayout() {
   const categories = [
     { name: 'Road', icon: 'road-bike' },
     { name: 'Mountain', icon: 'mountain-bike' },
-    { name: 'City / Foldie', icon: 'city-commuter' },
+    { name: 'City', icon: 'city-commuter' },
+    { name: 'Foldie', icon: 'foldie' },
     { name: 'E-Bikes', icon: 'e-bike' },
     { name: 'Kids', icon: 'kids-bike' },
   ];
