@@ -164,6 +164,8 @@ export default function CreateListing() {
                             <SelectContent>
                               <SelectItem value="mtb">Mountain Bike</SelectItem>
                               <SelectItem value="road">Road Bike</SelectItem>
+                              <SelectItem value="gravel">Gravel Bike</SelectItem>
+                              <SelectItem value="foldie">Folding Bike</SelectItem>
                               <SelectItem value="ebike">Electric Bike</SelectItem>
                               <SelectItem value="city">City Bike</SelectItem>
                               <SelectItem value="kids">Kids Bike</SelectItem>

@@ -18,10 +18,12 @@ export default function FilterSidebar() {
   const [selectedConditions, setSelectedConditions] = useState<string[]>([]);
 
   const categories = [
-    { id: "mountain", label: "Mountain Bikes", icon: "mountain-bike" },
+    { id: "mtb", label: "Mountain Bikes", icon: "mountain-bike" },
     { id: "road", label: "Road Bikes", icon: "road-bike" },
-    { id: "electric", label: "Electric Bikes", icon: "e-bike" },
-    { id: "hybrid", label: "Hybrid Bikes", icon: "city-commuter" },
+    { id: "gravel", label: "Gravel Bikes", icon: "gravel-bike" },
+    { id: "foldie", label: "Folding Bikes", icon: "foldie" },
+    { id: "ebike", label: "Electric Bikes", icon: "e-bike" },
+    { id: "city", label: "City Bikes", icon: "city-commuter" },
     { id: "kids", label: "Kids Bikes", icon: "kids-bike" },
   ];
 

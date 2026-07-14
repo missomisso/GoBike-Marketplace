@@ -11,6 +11,8 @@ interface CategoryCardProps {
 const slugToIcon: Record<string, string> = {
   mtb: "mountain-bike",
   road: "road-bike",
+  gravel: "gravel-bike",
+  foldie: "foldie",
   ebike: "e-bike",
   city: "city-commuter",
   kids: "kids-bike",

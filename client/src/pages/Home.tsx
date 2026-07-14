@@ -10,6 +10,8 @@ import { BikeIcon } from "@/components/BikeIcon";
 const categories = [
   { name: "MTB", slug: "mtb", icon: "mountain-bike" },
   { name: "Road", slug: "road", icon: "road-bike" },
+  { name: "Gravel", slug: "gravel", icon: "gravel-bike" },
+  { name: "Foldie", slug: "foldie", icon: "foldie" },
   { name: "eBike", slug: "ebike", icon: "e-bike" },
   { name: "City", slug: "city", icon: "city-commuter" },
   { name: "Kids", slug: "kids", icon: "kids-bike" },

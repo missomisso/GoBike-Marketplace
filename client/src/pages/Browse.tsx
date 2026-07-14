@@ -28,6 +28,8 @@ const CATEGORIES = [
   { label: "All", slug: "" },
   { label: "MTB", slug: "mtb" },
   { label: "Road", slug: "road" },
+  { label: "Gravel", slug: "gravel" },
+  { label: "Foldie", slug: "foldie" },
   { label: "eBike", slug: "ebike" },
   { label: "City", slug: "city" },
   { label: "Kids", slug: "kids" },
