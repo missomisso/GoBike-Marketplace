@@ -53,6 +53,7 @@ export function BottomNavApp() {
   const categories = [
     { label: "MTB", icon: "mountain-bike" },
     { label: "Road", icon: "road-bike" },
+    { label: "Gravel", icon: "gravel-bike" },
     { label: "Foldie", icon: "foldie" },
     { label: "eBike", icon: "e-bike" },
     { label: "City", icon: "city-commuter" },
