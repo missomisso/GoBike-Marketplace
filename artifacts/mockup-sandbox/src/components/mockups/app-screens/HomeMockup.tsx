@@ -1,4 +1,4 @@
-import { MapPin, Bell, Search } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { BikeIcon } from '../../BikeIcon';
 
 const listings = [
@@ -17,6 +17,14 @@ const categories = [
   { label: "City", icon: "city-commuter" },
 ];
 
+const navItems = [
+  { label: "Home", icon: "home", active: true },
+  { label: "Browse", icon: "browse-bikes", active: false },
+  { label: "Sell", icon: "list-your-bike", active: false, accent: true },
+  { label: "Inbox", icon: "messages", active: false },
+  { label: "Profile", icon: "profile", active: false },
+];
+
 export function HomeMockup() {
   return (
     <div className="flex items-center justify-center w-full min-h-screen bg-neutral-100 p-8">
@@ -24,9 +32,7 @@ export function HomeMockup() {
         {/* Status bar */}
         <div className="bg-[#0F172A] px-6 pt-3 pb-1 flex justify-between items-center text-white text-xs font-medium">
           <span>9:41</span>
-          <div className="flex gap-1.5 items-center">
-            <span>●●●</span><span>WiFi</span><span>100%</span>
-          </div>
+          <div className="flex gap-1.5 items-center"><span>●●●</span><span>WiFi</span><span>100%</span></div>
         </div>
 
         {/* Top Bar */}
@@ -37,7 +43,7 @@ export function HomeMockup() {
           </div>
           <div className="flex gap-2 items-center">
             <button className="relative p-2 text-gray-300">
-              <Bell className="w-5 h-5" />
+              <BikeIcon name="notifications" className="w-5 h-5" />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#d85e52] border border-[#0F172A] rounded-full"></span>
             </button>
             <div className="w-8 h-8 rounded-full bg-[#0fa3a3] flex items-center justify-center text-xs font-bold">JD</div>
@@ -48,7 +54,7 @@ export function HomeMockup() {
           {/* Search Bar */}
           <div className="bg-white px-4 py-3 border-b border-gray-100">
             <div className="flex items-center gap-2 bg-gray-100 rounded-xl px-3 py-2.5">
-              <Search className="w-4 h-4 text-gray-400 shrink-0" />
+              <BikeIcon name="search" className="w-4 h-4 text-gray-400 shrink-0" />
               <span className="text-sm text-gray-400">Search bikes near you…</span>
             </div>
           </div>
@@ -100,6 +106,9 @@ export function HomeMockup() {
                       <span className={`w-1.5 h-1.5 rounded-full ${item.conditionColor}`}></span>
                       {item.condition}
                     </div>
+                    <button className="absolute top-2 right-2 w-6 h-6 bg-white/90 rounded-full flex items-center justify-center">
+                      <BikeIcon name="wishlist" className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                   <div className="p-2.5">
                     <p className="text-xs font-semibold text-gray-900 line-clamp-2 leading-tight mb-1">{item.title}</p>
@@ -117,22 +126,14 @@ export function HomeMockup() {
 
         {/* Bottom Nav */}
         <div className="absolute bottom-0 left-0 right-0 bg-[#0F172A] border-t border-gray-800 flex items-center justify-around px-2 py-2 pb-4">
-          {[
-            { icon: "home", label: "Home", active: true },
-            { icon: "browse", label: "Browse", active: false },
-            { icon: "sell", label: "Sell", active: false, accent: true },
-            { icon: "inbox", label: "Inbox", active: false },
-            { icon: "profile", label: "Profile", active: false },
-          ].map(({ icon, label, active, accent }) => (
+          {navItems.map(({ icon, label, active, accent }) => (
             <button key={label} className="flex flex-col items-center gap-0.5 px-3 py-1">
               {accent ? (
                 <div className="w-10 h-10 -mt-5 rounded-full bg-[#d85e52] flex items-center justify-center shadow-lg border-2 border-[#0F172A]">
-                  <span className="text-white font-bold text-xl leading-none">+</span>
+                  <BikeIcon name={icon} className="w-6 h-6" />
                 </div>
               ) : (
-                <div className={`w-5 h-5 rounded ${active ? 'text-emerald-400' : 'text-gray-500'}`}>
-                  <BikeIcon name={icon === "home" ? "home" : icon === "browse" ? "search" : icon === "inbox" ? "inbox" : "profile"} className="w-5 h-5" />
-                </div>
+                <BikeIcon name={icon} className={`w-5 h-5 ${active ? 'text-emerald-400' : 'text-gray-500'}`} />
               )}
               <span className={`text-[9px] font-medium ${accent ? 'text-[#d85e52]' : active ? 'text-emerald-400' : 'text-gray-500'}`}>{label}</span>
             </button>

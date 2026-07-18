@@ -1,4 +1,5 @@
 import { ArrowLeft, Send, MoreVertical, MapPin } from 'lucide-react';
+import { BikeIcon } from '../../BikeIcon';
 
 const messages = [
   { id: 1, from: "seller", text: "Hi! Yes the bike is still available. Feel free to ask any questions.", time: "Mon 10:02" },
@@ -7,6 +8,14 @@ const messages = [
   { id: 4, from: "me", text: "Perfect. How about this Saturday at 9am near ECP car park C?", time: "Mon 10:30" },
   { id: 5, from: "seller", text: "Saturday 9am works for me! See you at Car Park C. I'll bring the bike fully serviced.", time: "Mon 10:35" },
   { id: 6, from: "me", text: "Sounds good, see you then!", time: "Mon 10:36" },
+];
+
+const navItems = [
+  { label: "Home", icon: "home", active: false },
+  { label: "Browse", icon: "browse-bikes", active: false },
+  { label: "Sell", icon: "list-your-bike", active: false, accent: true },
+  { label: "Inbox", icon: "messages", active: true },
+  { label: "Profile", icon: "profile", active: false },
 ];
 
 export function ChatMockup() {
@@ -26,7 +35,10 @@ export function ChatMockup() {
           </button>
           <div className="w-9 h-9 rounded-full bg-[#0fa3a3] flex items-center justify-center text-white font-bold text-sm">CT</div>
           <div className="flex-1">
-            <p className="text-sm font-bold text-gray-900">Chris Tan</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-bold text-gray-900">Chris Tan</p>
+              <BikeIcon name="verified-seller" className="w-3.5 h-3.5" />
+            </div>
             <p className="text-[10px] text-green-500 font-medium">Online</p>
           </div>
           <button className="p-1">

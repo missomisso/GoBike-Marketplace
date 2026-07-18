@@ -1,4 +1,13 @@
-import { ArrowLeft, Camera, Plus, ChevronDown } from 'lucide-react';
+import { ArrowLeft, Plus, ChevronDown } from 'lucide-react';
+import { BikeIcon } from '../../BikeIcon';
+
+const navItems = [
+  { label: "Home", icon: "home", active: false },
+  { label: "Browse", icon: "browse-bikes", active: false },
+  { label: "Sell", icon: "list-your-bike", active: true, accent: true },
+  { label: "Inbox", icon: "messages", active: false },
+  { label: "Profile", icon: "profile", active: false },
+];
 
 export function CreateListingMockup() {
   return (
@@ -34,7 +43,7 @@ export function CreateListingMockup() {
           <div className="bg-white px-4 py-4 mb-2">
             <p className="text-xs font-bold text-gray-700 mb-2.5">Photos <span className="text-[#d85e52]">*</span></p>
             <div className="flex gap-2">
-              {/* Main photo (uploaded) */}
+              {/* Main photo */}
               <div className="relative w-28 h-28 rounded-2xl overflow-hidden border-2 border-[#0fa3a3]">
                 <img src="https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?w=200&h=200&fit=crop" className="w-full h-full object-cover" alt="bike" />
                 <div className="absolute top-1 left-1 bg-[#0fa3a3] text-white text-[8px] font-bold px-1.5 py-0.5 rounded">Cover</div>
@@ -43,9 +52,9 @@ export function CreateListingMockup() {
               <div className="relative w-20 h-20 mt-auto rounded-2xl overflow-hidden border border-gray-200">
                 <img src="https://images.unsplash.com/photo-1571333250630-f0230c320b6d?w=200&h=200&fit=crop" className="w-full h-full object-cover" alt="bike2" />
               </div>
-              {/* Add more */}
+              {/* Add more with BikeIcon */}
               <div className="w-20 h-20 mt-auto rounded-2xl border-2 border-dashed border-gray-300 flex flex-col items-center justify-center gap-1 bg-gray-50">
-                <Camera className="w-5 h-5 text-gray-400" />
+                <BikeIcon name="add-photos" className="w-6 h-6" />
                 <span className="text-[9px] text-gray-400">Add</span>
               </div>
               <div className="w-20 h-20 mt-auto rounded-2xl border-2 border-dashed border-gray-200 flex flex-col items-center justify-center gap-1 bg-gray-50">
@@ -66,7 +75,10 @@ export function CreateListingMockup() {
               <div>
                 <label className="text-xs font-bold text-gray-700 block mb-1.5">Category <span className="text-[#d85e52]">*</span></label>
                 <div className="border border-gray-200 rounded-xl px-3 py-2.5 bg-white flex items-center justify-between">
-                  <span className="text-sm text-gray-900">Road</span>
+                  <div className="flex items-center gap-1.5">
+                    <BikeIcon name="road-bike" className="w-5 h-5" />
+                    <span className="text-sm text-gray-900">Road</span>
+                  </div>
                   <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
                 </div>
               </div>
@@ -95,7 +107,10 @@ export function CreateListingMockup() {
             <div>
               <label className="text-xs font-bold text-gray-700 block mb-1.5">Price (SGD) <span className="text-[#d85e52]">*</span></label>
               <div className="border border-[#0fa3a3] rounded-xl px-3 py-2.5 bg-white flex items-center gap-2">
-                <span className="text-sm text-gray-500 font-medium">S$</span>
+                <div className="flex items-center gap-1">
+                  <BikeIcon name="price-tag" className="w-4 h-4" />
+                  <span className="text-sm text-gray-500 font-medium">S$</span>
+                </div>
                 <span className="text-sm text-gray-900 font-bold">850</span>
               </div>
               <p className="text-[10px] text-gray-400 mt-1">Market price: S$900–S$1,100</p>
@@ -103,7 +118,10 @@ export function CreateListingMockup() {
             <div>
               <label className="text-xs font-bold text-gray-700 block mb-1.5">Location <span className="text-[#d85e52]">*</span></label>
               <div className="border border-gray-200 rounded-xl px-3 py-2.5 bg-white flex items-center justify-between">
-                <span className="text-sm text-gray-900">East Coast Park</span>
+                <div className="flex items-center gap-1.5">
+                  <BikeIcon name="pickup" className="w-4 h-4" />
+                  <span className="text-sm text-gray-900">East Coast Park</span>
+                </div>
                 <ChevronDown className="w-3.5 h-3.5 text-gray-400" />
               </div>
             </div>
@@ -112,7 +130,8 @@ export function CreateListingMockup() {
 
         {/* CTA */}
         <div className="absolute bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-4 py-3 pb-6 flex gap-3">
-          <button className="flex-1 bg-[#d85e52] text-white font-bold py-3 rounded-2xl text-sm shadow-lg">
+          <button className="flex-1 bg-[#d85e52] text-white font-bold py-3 rounded-2xl text-sm shadow-lg flex items-center justify-center gap-2">
+            <BikeIcon name="list-your-bike" className="w-4 h-4" />
             Next — Description
           </button>
         </div>
