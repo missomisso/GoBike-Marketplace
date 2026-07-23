@@ -151,7 +151,7 @@ export function CombinedLayout() {
         </div>
       </div>
       {/* ── Fixed Bottom Nav (from BottomNavApp) ── */}
-      <div className="bg-white border-t border-slate-200 flex justify-around items-end px-2 pb-2 absolute bottom-0 left-0 right-0 z-20 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
+      <div className="bg-white border border-slate-200 flex justify-around items-end px-2 pb-2 absolute bottom-3 left-1/2 -translate-x-1/2 z-20 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)] rounded-2xl w-[300px]">
         <button className="flex items-center gap-0.5 min-w-[56px] pt-2 text-[#d85e52] justify-between flex-col text-[28px]">
           <BikeIcon name="home" className="w-6 h-6" />
           <span className="text-[10px] font-medium">Home</span>
