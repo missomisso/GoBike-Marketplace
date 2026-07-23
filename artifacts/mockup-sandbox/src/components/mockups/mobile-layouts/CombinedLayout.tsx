@@ -151,29 +151,29 @@ export function CombinedLayout() {
         </div>
       </div>
       {/* ── Fixed Bottom Nav (from BottomNavApp) ── */}
-      <div className="bg-white border-t border-slate-200 flex justify-around items-end px-2 pb-1 absolute bottom-0 left-0 right-0 z-20 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
-        <button className="flex items-center gap-0 min-w-[48px] pt-1 text-[#d85e52] justify-between flex-col">
+      <div className="bg-white border-t border-slate-200 flex absolute bottom-0 left-0 right-0 z-20 shadow-[0_-4px_6px_-1px_rgb(0,0,0,0.05)]">
+        <button className="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-[#d85e52]">
           <BikeIcon name="home" className="w-5 h-5" />
           <span className="text-[9px] font-medium">Home</span>
         </button>
-        <button className="flex flex-col items-center gap-0 min-w-[48px] pt-1 text-slate-400">
+        <button className="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-slate-400">
           <BikeIcon name="search" className="w-5 h-5" />
           <span className="text-[9px] font-medium">Search</span>
         </button>
-        <button className="flex flex-col items-center gap-0 min-w-[48px] pt-1 text-slate-400">
+        <button className="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-slate-400">
           <div className="bg-[#d85e52] text-white rounded-full p-2 shadow-lg shadow-[#d85e52]/30 border-4 border-white -translate-y-3">
             <BikeIcon name="list-your-bike" className="w-5 h-5" />
           </div>
-          <span className="text-[9px] font-medium -mt-1">Sell</span>
+          <span className="text-[9px] font-medium -mt-2">Sell</span>
         </button>
-        <button className="flex flex-col items-center gap-0 min-w-[48px] pt-1 text-slate-400">
+        <button className="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-slate-400">
           <div className="relative">
             <BikeIcon name="messages" className="w-5 h-5" />
             <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[8px] font-bold w-3.5 h-3.5 rounded-full flex items-center justify-center border border-white">3</span>
           </div>
           <span className="text-[9px] font-medium">Messages</span>
         </button>
-        <button className="flex flex-col items-center gap-0 min-w-[48px] pt-1 text-slate-400">
+        <button className="flex-1 h-12 flex flex-col items-center justify-center gap-0.5 text-slate-400">
           <BikeIcon name="profile" className="w-5 h-5" />
           <span className="text-[9px] font-medium">Profile</span>
         </button>
