@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Checkout • MarketPlace</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="/app/assets/app.js" defer></script>
+
+</head>
+<body class="bg-[#faf8f3] text-gray-800">
+  <!-- header -->
+
+  <main class="max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
+    <form class="lg:col-span-2 space-y-6">
+      <section class="rounded-lg border bg-white p-4">
+        <h2 class="font-semibold mb-4">Shipping</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input class="rounded-md border px-3 py-2" placeholder="First name" required>
+          <input class="rounded-md border px-3 py-2" placeholder="Last name" required>
+          <input class="sm:col-span-2 rounded-md border px-3 py-2" placeholder="Address" required>
+          <input class="rounded-md border px-3 py-2" placeholder="City" required>
+          <input class="rounded-md border px-3 py-2" placeholder="Postal code" required>
+          <input class="sm:col-span-2 rounded-md border px-3 py-2" placeholder="Email" type="email" required>
+        </div>
+      </section>
+
+      <section class="rounded-lg border bg-white p-4">
+        <h2 class="font-semibold mb-4">Payment</h2>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input class="sm:col-span-2 rounded-md border px-3 py-2" placeholder="Card number" inputmode="numeric">
+          <input class="rounded-md border px-3 py-2" placeholder="MM/YY">
+          <input class="rounded-md border px-3 py-2" placeholder="CVC">
+          <input class="sm:col-span-2 rounded-md border px-3 py-2" placeholder="Name on card">
+        </div>
+      </section>
+
+      <a href="confirmation.html" class="inline-flex px-4 py-2 rounded-md bg-[#f68003] text-white hover:bg-[#f67800]">Place order</a>
+    </form>
+
+    <aside class="rounded-lg border bg-[#fffdd4] p-4 h-fit">
+      <h2 class="font-semibold mb-3">Order Summary</h2>
+      <div class="flex justify-between text-sm"><span>Items (1)</span><span>$129.00</span></div>
+      <div class="flex justify-between text-sm"><span>Shipping</span><span>$0.00</span></div>
+      <div class="border-t my-3"></div>
+      <div class="flex justify-between font-semibold"><span>Total</span><span>$129.00</span></div>
+    </aside>
+  </main>
+
+  <!-- footer -->
+</body></html>

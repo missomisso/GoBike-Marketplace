@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cart • MarketPlace</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style> :root { font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial; } </style>
+</head>
+<body class="bg-[#faf8f3] text-gray-800">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#fffdd4]/90 backdrop-blur border-b">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <img src="images/logo.png" alt="Logo" class="h-8 w-auto">
+        <span class="font-semibold">MarketPlace</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-2">
+        <a href="products.html" class="px-3 py-2 rounded-md hover:bg-black/5">Products</a>
+        <a href="cart.html" class="px-3 py-2 rounded-md bg-black/5">Cart</a>
+        <a href="checkout.html" class="px-3 py-2 rounded-md hover:bg-black/5">Checkout</a>
+      </nav>
+      <button id="mobileMenuBtn" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border">☰</button>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t py-3 space-y-2 px-4">
+      <a href="products.html" class="block px-3 py-2 rounded-md hover:bg-black/5">Products</a>
+      <a href="cart.html" class="block px-3 py-2 rounded-md hover:bg-black/5">Cart</a>
+      <a href="checkout.html" class="block px-3 py-2 rounded-md hover:bg-black/5">Checkout</a>
+    </div>
+  </header>
+
+  <!-- Cart -->
+  <main class="max-w-7xl mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
+    <!-- JS renders items into this section -->
+    <section class="lg:col-span-2 space-y-4"></section>
+
+    <!-- Summary -->
+    <aside class="rounded-lg border bg-[#fffdd4] p-4 h-fit">
+      <h2 class="font-semibold mb-3">Order Summary</h2>
+      <div class="flex justify-between text-sm">
+        <span>Subtotal</span>
+        <span class="opacity-70">calculated</span>
+      </div>
+      <div class="flex justify-between text-sm">
+        <span>Shipping</span>
+        <span>$0.00</span>
+      </div>
+      <div class="border-t my-3"></div>
+      <div class="flex justify-between font-semibold">
+        <span>Total</span>
+        <span>$0.00</span> <!-- JS updates this (query selects the last span in this row) -->
+      </div>
+      <a href="checkout.html" class="mt-4 block text-center px-4 py-2 rounded-md bg-[#f68003] text-white hover:bg-[#f67800]">
+        Checkout
+      </a>
+    </aside>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#fffdd4] border-t mt-12">
+    <div class="max-w-7xl mx-auto px-4 py-6 text-sm text-gray-700">
+      © <span id="year"></span> MarketPlace Inc.
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
